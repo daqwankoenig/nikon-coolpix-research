@@ -60,7 +60,7 @@ Use the issue forms for research findings, new goals, and new models.
 Every claim names its evidence class and the model it applies to. Findings are
 model-scoped: a finding about one model is not a fact about another.
 
-- **CONFIRMED <MODEL>** - directly supported by hardware, a preserved capture,
+- **CONFIRMED `<MODEL>`** - directly supported by hardware, a preserved capture,
   or authoritative documentation for that exact model (for example,
   CONFIRMED P510).
 - **STRONGLY SUPPORTED HYPOTHESIS** - substantial but not conclusive evidence

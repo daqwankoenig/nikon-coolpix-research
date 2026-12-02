@@ -1,6 +1,6 @@
-# <MODEL> known facts
+# `<MODEL>` known facts
 
-Use the evidence labels from [RESEARCH-RULES.md](../../RESEARCH-RULES.md): **CONFIRMED <MODEL>**, **STRONGLY SUPPORTED HYPOTHESIS**, **HYPOTHESIS**, **UNKNOWN**. Name the source of every row.
+Use the evidence labels from [RESEARCH-RULES.md](../../RESEARCH-RULES.md): **CONFIRMED `<MODEL>`**, **STRONGLY SUPPORTED HYPOTHESIS**, **HYPOTHESIS**, **UNKNOWN**. Name the source of every row.
 
 | Fact | Label | Source (file in this folder, or URL) | Date |
 |---|---|---|---|

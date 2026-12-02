@@ -45,7 +45,7 @@ These instructions apply to every camera model in this repository. Full rules ar
 - Name the model for every finding.
 - For each capability, record Built in? (Native / Partial / Not native / Unknown), Unlock (Not needed / Unknown / Not possible / Possible / Achieved), evidence label, and evidence basis (Manual only / Observed on camera / Both).
 - Absence from a manual alone caps the evidence label at STRONGLY SUPPORTED HYPOTHESIS.
-- A finding about one model is never a fact about another model. If it might apply elsewhere, record it on the other model as HYPOTHESIS (from <MODEL> finding <ID>) and link the source. It becomes CONFIRMED only after evidence is gathered on that model itself.
+- A finding about one model is never a fact about another model. If it might apply elsewhere, record it on the other model as HYPOTHESIS (from `<MODEL>` finding `<ID>`) and link the source. It becomes CONFIRMED only after evidence is gathered on that model itself.
 - Nothing is CONFIRMED without Daqwan's approval.
 - Do not assume a tool supports a COOLPIX model simply because it supports another Nikon camera.
 - Every tool must include a risk/brick warning.

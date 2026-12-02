@@ -1,4 +1,4 @@
-# <MODEL> (Nikon COOLPIX)
+# `<MODEL>` (Nikon COOLPIX)
 
 > Template: copy this folder to `models/<model>/` (for example `models/p530/`), replace every `<MODEL>` and every `[fill in]`, then delete this note.
 
