@@ -1,4 +1,4 @@
-# <MODEL> safety status
+# `<MODEL>` safety status
 
 Every physical-camera action starts blocked or unassessed. Approval for one action does not approve any other action, and approval for another model does not apply here. See [RESEARCH-RULES.md](../../RESEARCH-RULES.md).
 

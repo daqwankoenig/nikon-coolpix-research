@@ -1,4 +1,4 @@
-# <MODEL> open questions
+# `<MODEL>` open questions
 
 | # | Question | Why it matters | What would answer it | Status |
 |---|---|---|---|---|

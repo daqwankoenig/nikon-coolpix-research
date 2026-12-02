@@ -1,8 +1,8 @@
-# <MODEL> stock specifications
+# `<MODEL>` stock specifications
 
 Measured or documented values from the camera's stock (unmodified) firmware. These are specifications, not capabilities: they are not tracked as goals. Capabilities that go beyond these values are in docs/standards/capability-vocabulary.md (for example CAP-013 and CAP-025).
 
-Evidence labels: CONFIRMED <MODEL>, STRONGLY SUPPORTED HYPOTHESIS, HYPOTHESIS, UNKNOWN.
+Evidence labels: CONFIRMED `<MODEL>`, STRONGLY SUPPORTED HYPOTHESIS, HYPOTHESIS, UNKNOWN.
 
 Evidence basis: Manual only / Observed on camera / Both.
 

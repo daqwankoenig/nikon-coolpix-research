@@ -1,4 +1,4 @@
-# <MODEL> hardware
+# `<MODEL>` hardware
 
 | Item | Value | Label | Source |
 |---|---|---|---|

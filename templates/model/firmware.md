@@ -1,4 +1,4 @@
-# <MODEL> firmware
+# `<MODEL>` firmware
 
 | Item | Value |
 |---|---|

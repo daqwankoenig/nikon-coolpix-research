@@ -1,4 +1,4 @@
-# <MODEL> goals
+# `<MODEL>` goals
 
 The master list is [docs/standards/goals.md](../../docs/standards/goals.md). Every adopted capability is tracked for this model, even if work has not started.
 
