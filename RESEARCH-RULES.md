@@ -93,3 +93,15 @@ Each model's own physical-camera status is kept in its `safety-status.md`.
 6. Add a model label for GitHub issues.
 
 See [PROJECT-MANIFEST.md](PROJECT-MANIFEST.md) for the current inventory, preservation decisions, and excluded-artifact records.
+
+## Research principles (D-40)
+
+1. **Characterize first.** In firmware analysis (STEP-03), record what can be directly observed about a file or artifact (size, hash, structure, readable text) before drawing conclusions.
+2. **Unknown stays unknown.** If the evidence does not establish something, record UNKNOWN with a note on what evidence would answer it. Never pick a "likely" answer instead.
+3. **Repeat to validate.** When a method should give the same result each time (for example, a hash or an extraction), repeat it and confirm the result matches before relying on it. Record that it was repeated.
+4. **Keep steps separate.** Each enabling step (STEP-01 to STEP-06) has its own status and evidence. Success at one step never marks a later step as done.
+5. **Keep unexplained observations.** Record things we don't yet understand as notes instead of discarding them. Any Nikon material behind them stays in the local, ignored firmware folder and is never committed.
+6. **Separate observation from interpretation.** Write findings in three parts: Observed (seen directly), Identified (structure recognized), and Interpretation (what we think it means).
+7. **Use multiple indicators.** Never identify something from a single sign such as a file name, extension or brand. For example, a firmware file is identified by its hash and source, not its name alone.
+
+Findings stay model-scoped (D-13): research on one camera is never evidence for another without independent support.
