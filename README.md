@@ -31,6 +31,7 @@ New models are added as a new folder under `models/`, following the same structu
 - **Capabilities achieved:** [TO BE FILLED]
 - **Capabilities resolved (Achieved + Not possible):** [TO BE FILLED]
 - **Registered models with a complete, sourced matrix:** [TO BE FILLED]
+- **Milestones (success targets, no dates):** see [docs/standards/milestones.md](docs/standards/milestones.md).
 
 **Status values:** Not started, In progress, Confirmed, Not possible, Blocked, Not applicable (with a recorded reason), and Reference only (used as evidence for other models, not a target).
 
