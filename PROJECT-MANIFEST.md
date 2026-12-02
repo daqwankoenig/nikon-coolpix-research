@@ -11,9 +11,9 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 
 | Location | Contents |
 |---|---|
-| `models/p500/` | P500 analysis, Ghidra text logs, checksums, and scripts. Used as reference-model evidence. |
-| `models/p510/` | P510 analysis (Phases 3-5), first-party captures, checksums, and scripts. |
-| `models/p520/` | P520 analysis and checksums. |
+| `models/p500/` | P500 analysis, Ghidra text logs, checksums, and scripts. Used as reference-model evidence. Stock specifications in [specifications.md](models/p500/specifications.md). |
+| `models/p510/` | P510 analysis (Phases 3-5), first-party captures, checksums, and scripts. Stock specifications in [specifications.md](models/p510/specifications.md). |
+| `models/p520/` | P520 analysis and checksums. Stock specifications in [specifications.md](models/p520/specifications.md). |
 | `comparisons/` | Cross-model comparison reports (P500/P520). |
 | `common/` | Shared tool notes, shared checksums (NX Studio), and shared reference-media analysis. |
 | `docs/history/` | Historical records: privacy audit, migration hash manifest, path map. |

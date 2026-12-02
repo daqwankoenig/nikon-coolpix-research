@@ -7,6 +7,7 @@
 
 ## Key records
 
+- [specifications.md](specifications.md): stock specifications (measured values such as burst speed and frame rates), all UNKNOWN until sourced.
 - [P500-initial-analysis.md](analysis/P500-initial-analysis.md): first look at the updater and its contents.
 - [P500-section-map.md](analysis/P500-section-map.md): firmware section map.
 - [P500-payload-analysis.md](analysis/P500-payload-analysis.md): payload analysis.

@@ -9,6 +9,7 @@
 
 ## Key records
 
+- [specifications.md](specifications.md): stock specifications (measured values such as burst speed and frame rates), all UNKNOWN until sourced.
 - [P510-known-facts.md](analysis/P510-known-facts.md): supported observations and unresolved questions.
 - [P510-Phase4-final-status.md](analysis/P510-Phase4-final-status.md): firmware acquisition and board-documentation status.
 - [P510-Phase5-final-status.md](analysis/P510-Phase5-final-status.md): RAW, focus-peaking, and HDMI feasibility conclusions.

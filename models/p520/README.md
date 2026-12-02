@@ -8,6 +8,7 @@
 
 ## Key records
 
+- [specifications.md](specifications.md): stock specifications (measured values such as burst speed and frame rates), all UNKNOWN until sourced.
 - [P520-initial-analysis.md](analysis/P520-initial-analysis.md): first look at the updater.
 - [P520-payload-analysis.md](analysis/P520-payload-analysis.md): extracted payload analysis.
 - [P520-reference-hashes.txt](checksums/P520-reference-hashes.txt): hashes of the reference firmware.
