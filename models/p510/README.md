@@ -11,6 +11,9 @@
 
 - [specifications.md](specifications.md): stock specifications (measured values such as burst speed and frame rates), all UNKNOWN until sourced.
 - [hardware.md](hardware.md): hardware and architecture facts (processor, byte order, ports), all UNKNOWN until sourced.
+- [firmware.md](firmware.md): firmware record (version, hashes, source, provenance), all UNKNOWN until sourced.
+- [known-facts.md](known-facts.md): labeled facts about this model.
+- [open-questions.md](open-questions.md): unanswered questions for this model.
 - [P510-known-facts.md](analysis/P510-known-facts.md): supported observations and unresolved questions.
 - [P510-Phase4-final-status.md](analysis/P510-Phase4-final-status.md): firmware acquisition and board-documentation status.
 - [P510-Phase5-final-status.md](analysis/P510-Phase5-final-status.md): RAW, focus-peaking, and HDMI feasibility conclusions.

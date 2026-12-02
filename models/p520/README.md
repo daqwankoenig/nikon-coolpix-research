@@ -10,6 +10,9 @@
 
 - [specifications.md](specifications.md): stock specifications (measured values such as burst speed and frame rates), all UNKNOWN until sourced.
 - [hardware.md](hardware.md): hardware and architecture facts (processor, byte order, ports), all UNKNOWN until sourced.
+- [firmware.md](firmware.md): firmware record (version, hashes, source, provenance), all UNKNOWN until sourced.
+- [known-facts.md](known-facts.md): labeled facts about this model.
+- [open-questions.md](open-questions.md): unanswered questions for this model.
 - [P520-initial-analysis.md](analysis/P520-initial-analysis.md): first look at the updater.
 - [P520-payload-analysis.md](analysis/P520-payload-analysis.md): extracted payload analysis.
 - [P520-reference-hashes.txt](checksums/P520-reference-hashes.txt): hashes of the reference firmware.
