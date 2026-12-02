@@ -6,7 +6,7 @@ These instructions apply to every camera model in this repository. Full rules ar
 
 - This project is for firmware and hardware research on the Nikon COOLPIX models listed in `README.md` (currently P510, P520, and P500).
 - Physical-camera testing does not require written justification.
-- Physical-camera testing is at Daqwan's discretion.
+- Physical-camera testing is at the project owner's discretion.
 - Findings are model-scoped. A fact about one model is only a hypothesis for another model until independently confirmed.
 
 ## Firmware handling
@@ -46,7 +46,7 @@ These instructions apply to every camera model in this repository. Full rules ar
 - For each capability, record Built in? (Native / Partial / Not native / Unknown), Unlock (Not needed / Unknown / Not possible / Possible / Achieved), evidence label, and evidence basis (Manual only / Observed on camera / Both).
 - Absence from a manual alone caps the evidence label at STRONGLY SUPPORTED HYPOTHESIS.
 - A finding about one model is never a fact about another model. If it might apply elsewhere, record it on the other model as HYPOTHESIS (from `<MODEL>` finding `<ID>`) and link the source. It becomes CONFIRMED only after evidence is gathered on that model itself.
-- Nothing is CONFIRMED without Daqwan's approval.
+- Nothing is CONFIRMED without the project owner's approval.
 - Do not assume a tool supports a COOLPIX model simply because it supports another Nikon camera.
 - Every tool must include a risk/brick warning.
 

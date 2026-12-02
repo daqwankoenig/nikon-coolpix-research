@@ -38,9 +38,9 @@ Owners may submit observations from their own cameras and fact-check source link
 - Find the official manual URL for model X.
 - Report your firmware version and region.
 
-Do not upload materials made by Nikon or anyone else. For photos and files you created of your own camera, remove hidden photo data (location and serial number) and include a statement that you own the material and agree to the repository's MIT license. Nothing is marked **CONFIRMED** without Daqwan's approval.
+Do not upload materials made by Nikon or anyone else. For photos and files you created of your own camera, remove hidden photo data (location and serial number) and include a statement that you own the material and agree to the repository's MIT license. Nothing is marked **CONFIRMED** without the project owner's approval.
 
-Propose capability additions in an issue. Daqwan decides whether to adopt them.
+Propose capability additions in an issue. The project owner decides whether to adopt them.
 
 ## Where things go
 
@@ -50,7 +50,7 @@ Propose capability additions in an issue. Daqwan decides whether to adopt them.
 - Repository-wide standards go in `docs/standards/`.
 - To propose a new camera model, open a "New model" issue. The steps for adding
   one are in [RESEARCH-RULES.md](RESEARCH-RULES.md) under "Adding a new model".
-- To propose a capability, open an issue. Daqwan decides whether to adopt it;
+- To propose a capability, open an issue. The project owner decides whether to adopt it;
   adopted capabilities apply to every model.
 
 Use the issue forms for research findings, new goals, and new models.
@@ -80,7 +80,7 @@ Absence from a manual alone caps the evidence label at **STRONGLY SUPPORTED HYPO
   independent evidence for that model.
 - Do not submit unsupported names or interpretations for unknown Nikon codes.
 - Physical-camera testing does not require written justification.
-- Physical-camera testing is at Daqwan's discretion.
+- Physical-camera testing is at the project owner's discretion.
 - Do not flash firmware unless the repository owner explicitly approves it.
 - Every tool must include a risk/brick warning.
 

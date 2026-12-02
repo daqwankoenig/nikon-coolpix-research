@@ -27,7 +27,7 @@ Absence from a manual alone caps the evidence label at **STRONGLY SUPPORTED HYPO
 
 ## Capability lifecycle
 
-Capabilities may be added, adopted, changed, or retired. Daqwan alone decides adoption.
+Capabilities may be added, adopted, changed, or retired. The project owner alone decides adoption.
 
 ## Adding a capability
 
