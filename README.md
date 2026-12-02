@@ -74,6 +74,16 @@ Initial analysis of the P520 updater and its payload is available in [models/p52
 
 Firmware container, section, payload, and Ghidra analysis notes are in [models/p500/analysis/](models/p500/analysis/). They are reference evidence for the other models.
 
+## Outside project reviews
+
+We review other open-source camera projects for useful methods and references. Each review is recorded in the 
+[
+External project review log
+]
+(docs/external-reviews.md).
+
+Outside reviews are not evidence for any COOLPIX model. Anything relevant enters our research only as a HYPOTHESIS, through a project decision (D-41).
+
 ## Safety status
 
 Physical-camera testing does not require written justification. Testing is at Daqwan's discretion. See [RESEARCH-RULES.md](RESEARCH-RULES.md).
