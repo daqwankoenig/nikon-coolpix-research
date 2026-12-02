@@ -1,3 +1,7 @@
+![Nikon COOLPIX Research security policy](docs/assets/nikon-coolpix-research-security-banner.jpg)
+
+*Independent project. Not affiliated with or endorsed by Nikon Corporation. Nikon and COOLPIX are trademarks of Nikon Corporation.*
+
 # Security policy
 
 This is a volunteer research project. If you find something sensitive in this repository, please report it privately. Do not open a public issue.

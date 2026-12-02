@@ -1,3 +1,7 @@
+![Contributing to Nikon COOLPIX Research](docs/assets/nikon-coolpix-research-contributing-banner.jpg)
+
+*Independent project. Not affiliated with or endorsed by Nikon Corporation. Nikon and COOLPIX are trademarks of Nikon Corporation.*
+
 # Contributing
 
 Contributions that improve the accuracy, reproducibility, and preservation of
