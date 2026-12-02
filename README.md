@@ -76,11 +76,7 @@ Firmware container, section, payload, and Ghidra analysis notes are in [models/p
 
 ## Outside project reviews
 
-We review other open-source camera projects for useful methods and references. Each review is recorded in the 
-[
-External project review log
-]
-(docs/external-reviews.md).
+We review other open-source camera projects for useful methods and references. Each review is recorded in the [External project review log](docs/external-reviews.md).
 
 Outside reviews are not evidence for any COOLPIX model. Anything relevant enters our research only as a HYPOTHESIS, through a project decision (D-41).
 
