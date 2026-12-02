@@ -13,7 +13,7 @@ Milestones are the project's success targets (D-25). They have **no dates**: eac
 
 | ID | Milestone | Done when | Status |
 |---|---|---|---|
-| M-01 | Standards v1 complete | Success targets, research order and GitHub labels are settled and merged. | In progress |
+| M-01 | Standards v1 complete | Success targets, research order and GitHub labels are settled and merged. | Done |
 | M-02 | P520 stock baseline | Every catalog row for the P520 has a "Built in?" value, evidence label, evidence basis and source (complete matrix rule), and models/p520/specifications.md is filled where documented. | Not started |
 | M-03 | P510 normalized | Existing P510 findings are translated into the catalog and specifications format, without changing what they say. | Not started |
 | M-04 | P500 reference audit | It is documented which P500 evidence can inform hypotheses for other models, labelled HYPOTHESIS for those models (D-13). | Not started |
