@@ -57,7 +57,7 @@ Rules:
 
 ## Physical-camera safety
 
-Physical-camera testing does not require written justification. Testing is at Daqwan's discretion.
+Physical-camera testing does not require written justification. Testing is at the project owner's discretion.
 
 Codespaces is not a physical-camera test environment.
 Every tool must include a risk/brick warning.
