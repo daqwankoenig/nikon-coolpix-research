@@ -9,6 +9,7 @@ Evidence basis: Manual only / Observed on camera / Both.
 | Specification | Stock value | Firmware version | Evidence label | Evidence basis | Source |
 |---|---|---|---|---|---|
 | Continuous shooting speed (maximum) | UNKNOWN | | UNKNOWN | | |
+| Continuous shooting speeds offered | UNKNOWN | | UNKNOWN | | |
 | Maximum burst length | UNKNOWN | | UNKNOWN | | |
 | Video frame rates | UNKNOWN | | UNKNOWN | | |
 | Video bitrates | UNKNOWN | | UNKNOWN | | |
