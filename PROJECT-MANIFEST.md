@@ -19,6 +19,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | `docs/history/` | Historical records: privacy audit, migration hash manifest, path map. |
 | `docs/standards/` | Shared research standards: [decisions](docs/standards/decisions.md), [capability vocabulary](docs/standards/capability-vocabulary.md), [goals](docs/standards/goals.md), [steps](docs/standards/steps.md), [model registry](docs/standards/model-registry.md), [model intake](docs/standards/model-intake.md), [milestones](docs/standards/milestones.md), [labels](docs/standards/labels.md), and [model research order](docs/standards/model-research-order.md). |
 | `docs/assets/` | Project artwork (owner-created). |
+| `docs/external-reviews.md` | Log of outside projects reviewed (D-42). |
 | `firmware/` | **Local only, never committed.** Layout: `original/<MODEL>/`, `reference/<MODEL>/`, `extracted/<MODEL>/`, `modified/<MODEL>/`. |
 
 ## Models in this repository
