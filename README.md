@@ -1,4 +1,4 @@
-\![Nikon COOLPIX Reverse Engineering Research](docs/assets/nikon-coolpix-reverse-engineering.png)
+![Nikon COOLPIX Reverse Engineering Research](docs/assets/nikon-coolpix-reverse-engineering.png)
 
 *Independent project. Not affiliated with or endorsed by Nikon Corporation. Nikon and COOLPIX are trademarks of Nikon Corporation.*
 
