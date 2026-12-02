@@ -1,6 +1,6 @@
 # External project review log
 
-Outside projects reviewed by the Scout Chat (D-41, D-42). This log records reviews only. Nothing here is evidence for any COOLPIX model; outside findings enter as HYPOTHESIS (from <project>) only through a Product/Spec decision.
+Outside projects reviewed by the Scout Chat (D-41, D-42). This log records reviews only. Nothing here is evidence for any COOLPIX model; outside findings enter as HYPOTHESIS (from `<project>`) only through a Product/Spec decision.
 
 Status values: Reviewed, Re-review due, Not relevant.
 
