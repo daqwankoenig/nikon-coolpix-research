@@ -120,3 +120,11 @@ This project is published so other researchers can verify, reuse, and continue C
 GitHub Codespaces is intended for documentation, C source inspection and building, hash validation, and offline analysis. It cannot replace a local WSL/usbipd environment for physical USB work. No camera-control packages are installed or configured. Any later physical-camera interaction remains local-only.
 
 See `.devcontainer/devcontainer.json` for the minimal C/research environment and `.gitignore` for the preservation and redistribution exclusions.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. New contributors can start with issues labeled `good first issue`. To report something sensitive (for example, third-party files committed by mistake), use private reporting as described in [SECURITY.md](SECURITY.md), not a public issue.
+
+## License
+
+This project's own work is released under the [MIT License](LICENSE). Nikon and COOLPIX are trademarks of Nikon Corporation; this is an independent project, not affiliated with or endorsed by Nikon. No Nikon firmware, software, manuals or photos are included in this repository.
