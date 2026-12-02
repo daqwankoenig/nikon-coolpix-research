@@ -1,3 +1,7 @@
+\![Nikon COOLPIX Reverse Engineering Research](docs/assets/nikon-coolpix-reverse-engineering.png)
+
+*Independent project. Not affiliated with or endorsed by Nikon Corporation. Nikon and COOLPIX are trademarks of Nikon Corporation.*
+
 # Nikon COOLPIX Reverse Engineering Research
 
 Open, evidence-led research into Nikon COOLPIX camera firmware and hardware. The same goals, methods, and evidence rules are used for every model, so results can be compared and reused across cameras.
