@@ -60,4 +60,4 @@ Naming review completed 2026-12-02. All sources accessed 2026-11-26 to 2026-12-0
 
 ## Parked proposals
 Not in the catalog. To add one, open an issue (D-17).
-- Selectable continuous shooting speed.
+None.
