@@ -94,7 +94,7 @@ Each model's own physical-camera status is kept in its `safety-status.md`.
 
 See [PROJECT-MANIFEST.md](PROJECT-MANIFEST.md) for the current inventory, preservation decisions, and excluded-artifact records.
 
-## Research principles (D-40)
+## Research principles (D-40, D-44)
 
 1. **Characterize first.** In firmware analysis (STEP-03), record what can be directly observed about a file or artifact (size, hash, structure, readable text) before drawing conclusions.
 2. **Unknown stays unknown.** If the evidence does not establish something, record UNKNOWN with a note on what evidence would answer it. Never pick a "likely" answer instead.
@@ -103,5 +103,8 @@ See [PROJECT-MANIFEST.md](PROJECT-MANIFEST.md) for the current inventory, preser
 5. **Keep unexplained observations.** Record things we don't yet understand as notes instead of discarding them. Any Nikon material behind them stays in the local, ignored firmware folder and is never committed.
 6. **Separate observation from interpretation.** Write findings in three parts: Observed (seen directly), Identified (structure recognized), and Interpretation (what we think it means).
 7. **Use multiple indicators.** Never identify something from a single sign such as a file name, extension or brand. For example, a firmware file is identified by its hash and source, not its name alone.
+8. **Scope every finding.** A finding applies to one model, one firmware version and one component (for example, the main processor). It applies more widely only with separate evidence. A method that depends on a particular processor type or architecture does not apply to a model until that architecture is established for that model. A method that is useful in general still has to be validated for each model and firmware version.
+9. **Independent sources.** Two or more sources count as separate confirmations only if they do not trace back to the same earlier research. Record where each outside claim originally came from.
+10. **License per component.** Before reusing outside code or material, check the license that covers that specific file or folder. Do not assume one license covers a whole outside project.
 
 Findings stay model-scoped (D-13): research on one camera is never evidence for another without independent support.
