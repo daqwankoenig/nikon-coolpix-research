@@ -82,7 +82,7 @@ Outside reviews are not evidence for any COOLPIX model. Anything relevant enters
 
 ## Safety status
 
-Physical-camera testing does not require written justification. Testing is at Daqwan's discretion. See [RESEARCH-RULES.md](RESEARCH-RULES.md).
+Physical-camera testing does not require written justification. Testing is at the project owner's discretion. See [RESEARCH-RULES.md](RESEARCH-RULES.md).
 
 | Action | P510 | P520 | P500 |
 |---|---|---|---|
