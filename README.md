@@ -21,16 +21,17 @@ Goals are shared by all models. Once a goal is approved or planned for any camer
 | Nikon COOLPIX P510 | Primary research target | [models/p510/](models/p510/) |
 | Nikon COOLPIX P520 | Research target | [models/p520/](models/p520/) |
 | Nikon COOLPIX P500 | Reference model (firmware analysis used as evidence) | [models/p500/](models/p500/) |
+| Nikon COOLPIX S6300 | Research target; intake approved, contributor research not independently confirmed | [models/s6300/](models/s6300/) |
 
 New models are added as a new folder under `models/`, following the same structure.
 
 ## Goal status by model
 
-| Goal | P510 | P520 | P500 |
-|---|---|---|---|
-| **CAP-001 RAW capture** | Blocked (feasibility unknown) | Not started | Reference only |
-| **CAP-002 Focus peaking** | Blocked (feasibility unknown) | Not started | Reference only |
-| **CAP-003 Clean HDMI output** | Blocked (feasibility unknown) | Not started | Reference only |
+| Goal | P510 | P520 | P500 | S6300 |
+|---|---|---|---|---|
+| **CAP-001 RAW capture** | Blocked (feasibility unknown) | Not started | Reference only | Not started |
+| **CAP-002 Focus peaking** | Blocked (feasibility unknown) | Not started | Reference only | Not started |
+| **CAP-003 Clean HDMI output** | Blocked (feasibility unknown) | Not started | Reference only | Not started |
 
 - **Capabilities achieved:** [TO BE FILLED]
 - **Capabilities resolved (Achieved + Not possible):** [TO BE FILLED]
@@ -84,15 +85,16 @@ Outside reviews are not evidence for any COOLPIX model. Anything relevant enters
 
 Physical-camera testing does not require written justification. Testing is at the project owner's discretion. See [RESEARCH-RULES.md](RESEARCH-RULES.md).
 
-| Action | P510 | P520 | P500 |
-|---|---|---|---|
-| Working hardware investigation | NOT PLANNED | Not assessed | Not assessed |
-| Unknown PTP commands | NOT PLANNED | Not assessed | Not assessed |
-| Firmware modification | BLOCKED | BLOCKED | BLOCKED |
-| Firmware flashing | BLOCKED | BLOCKED | BLOCKED |
-| Donor camera acquisition | DEFERRED | Not assessed | Not assessed |
+| Action | P510 | P520 | P500 | S6300 |
+|---|---|---|---|---|
+| Working hardware investigation | NOT PLANNED | Not assessed | Not assessed | Not assessed |
+| Unknown PTP commands | NOT PLANNED | Not assessed | Not assessed | Not assessed |
+| Firmware modification | BLOCKED | BLOCKED | BLOCKED | BLOCKED |
+| Firmware flashing | BLOCKED | BLOCKED | BLOCKED | BLOCKED |
+| Donor camera acquisition | DEFERRED | Not assessed | Not assessed | Not assessed |
 
 Each model's physical-camera status is recorded in its `safety-status.md`.
+No additional S6300 physical-camera communication, SD-card testing, firmware modification, or flashing is authorized.
 
 ## Repository layout
 

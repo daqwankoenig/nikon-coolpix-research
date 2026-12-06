@@ -1,0 +1,12 @@
+# Nikon COOLPIX S6300 open questions
+
+| # | Question | Why it matters | What would answer it | Status |
+|---|---|---|---|---|
+| 1 | How does the menu update action hand control to the reported burn/update path? | The contributor's later static interpretation leaves this transition unresolved. | Independently reviewed, model-specific evidence that does not require unauthorized physical testing. | Open |
+| 2 | What validation, if any, explains the reported rejection of modified images, given the later report's interpretation of the static path? | The reported test outcomes and revised interpretation need reconciliation; neither is project-confirmed. | Reproducible analysis of a provenance-established image and a documented update-path explanation. | Open |
+| 3 | What exactly happened during the reported tests, and what supports the claim that rejection occurred before writing? | Preserves the difference between observed outcome and interpretation without assuming device state. | Contributor clarification or independent non-invasive corroborating evidence; no new camera tests are authorized. | Open |
+| 4 | What are the official firmware page's contents, supported firmware versions, and regional coverage? | The linked Nikon page was unreachable during the 2026-12-06 check. | An accessible official source or archived source capture with provenance and a checked date. | Open |
+| 5 | What are the updater and payload download dates, provenance, regional scope, and hash-repeat status? | These required first-pass details are not established by the issue report. | Provenance records and independently repeated hashes of identified files; no local files are assumed. | Open |
+| 6 | Who holds the physical camera mentioned in issue #29, and is the contributor-reported firmware version accurate? | The intake owner is not identified as the camera holder; holder and camera state remain unknown. | Attributed owner clarification; no physical interaction is authorized. | Open |
+| 7 | What regional variants and product-family classification apply to this exact model? | Registry intake cannot infer variants or family from the model name alone. | Official Nikon model documentation or another reliable model-specific source. | Open |
+| 8 | What evidence would resolve each adopted capability for this model? | All three goals start Not started with built-in and unlock values Unknown. | A separately approved, model-specific research plan and evidence meeting project rules. | Open |

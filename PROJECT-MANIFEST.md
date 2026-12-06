@@ -14,6 +14,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | `models/p500/` | P500 analysis, Ghidra text logs, checksums, and scripts. Used as reference-model evidence. Stock specifications in [specifications.md](models/p500/specifications.md). |
 | `models/p510/` | P510 analysis (Phases 3-5), first-party captures, checksums, and scripts. Stock specifications in [specifications.md](models/p510/specifications.md). |
 | `models/p520/` | P520 analysis and checksums. Stock specifications in [specifications.md](models/p520/specifications.md). |
+| `models/s6300/` | S6300 intake records and an attributed summary of contributor reports. The reports are not independently confirmed; no first-pass completion or local firmware files are claimed. |
 | `comparisons/` | Cross-model comparison reports (P500/P520). |
 | `common/` | Shared tool notes, shared checksums (NX Studio), and shared reference-media analysis. |
 | `docs/history/` | Historical records: privacy audit, migration hash manifest, path map. |
@@ -29,6 +30,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | P500 | Reference model | Firmware container, section, payload, and Ghidra analysis notes; text logs from Ghidra runs; P500 reference hashes; `P500Phase5BTrace.java`. P500 findings are reference evidence only. |
 | P510 | Primary research target | Phase 3-5 reports, known-facts and status records, PTP `GetDeviceInfo` capture and client source, board and component research, hashes. No authentic P510 firmware has been acquired. |
 | P520 | Research target | Initial and payload analysis of the P520 updater; P520 reference hashes. Compared against P500 in `comparisons/`. |
+| S6300 | Research target | Intake records and attributed summaries of issue #29 and its follow-up comment. Contributor-reported technical findings remain unconfirmed; firmware possession and project-local files are unknown. |
 
 **Evidence rule:** findings are model-scoped. A conclusion about one model is only a hypothesis for another model until it is independently verified.
 
@@ -82,6 +84,10 @@ P500 work covers firmware container and section mapping, payload analysis, strin
 ### P520
 
 P520 work to date covers the initial updater analysis and the extracted payload analysis. Start with `models/p520/analysis/P520-initial-analysis.md` and `models/p520/analysis/P520-payload-analysis.md`.
+
+### S6300
+
+The S6300 intake records the model as a research target with goal work and STEP-01 through STEP-06 not started. `models/s6300/analysis/S6300-issue-29-contributor-report.md` preserves the contributor's original report and later reinterpretation separately. Neither report is independently confirmed. Nikon's linked firmware page could not be reached on 2026-12-06; its contents and firmware/region coverage remain unknown. No first-pass completion, local firmware possession, or firmware files are asserted.
 
 ### Cross-model comparison
 
