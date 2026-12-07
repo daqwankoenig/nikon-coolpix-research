@@ -22,3 +22,5 @@ None.
 | The official page identifies `F-S6300-V11W.exe`, `F-S6300-V11M.dmg`, and the contained payload name `firmware.bin`. | CONFIRMED S6300 | [Nikon Download Center](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) | 2026-12-06 |
 
 These official-source facts do not authenticate the locally analyzed payload. Nikon does not publish its payload digest on the page, and the local extraction chain was not replayed in Research Pass 2A.
+
+For the current evidence-driven pause, unresolved questions, and research restart conditions, see the [defensive research checkpoint](analysis/S6300-defensive-research-checkpoint.md) and [evidence register](analysis/S6300-evidence-register.md). These summaries do not upgrade candidate-scoped findings to confirmed camera behavior.

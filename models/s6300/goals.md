@@ -10,13 +10,13 @@ The master list is [docs/standards/goals.md](../../docs/standards/goals.md). Eac
 
 ## STEP progress
 
-STEP-03 is In progress after the scoped static pass; the other five steps remain Not started. This analysis does not complete firmware acquisition or establish artifact provenance.
+STEP-03 is In progress: static candidate research is complete to the current evidence boundaries and paused pending new evidence. Model capability analysis is not complete; the other five steps remain Not started. Candidate provenance remains partial.
 
 | Step | Progress |
 |---|---|
 | STEP-01 Hardware identification | Not started |
 | STEP-02 Firmware acquisition | Not started |
-| STEP-03 Firmware analysis | In progress (scoped static Research Pass 1 complete; candidate provenance and D-31 remain unresolved) |
+| STEP-03 Firmware analysis | In progress (Research Pass 1 and defensive checkpoint complete; paused pending new provenance, ROM, runtime, or model-specific evidence) |
 | STEP-04 Boot or debug access | Not started |
 | STEP-05 Code execution | Not started |
 | STEP-06 Unlock tooling | Not started |
