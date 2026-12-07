@@ -1,6 +1,6 @@
 # Nikon COOLPIX S6300 goals
 
-The master list is [docs/standards/goals.md](../../docs/standards/goals.md). Each adopted capability begins with unknown feasibility and work not started. Contributor reports do not establish an evidence basis or a goal result.
+The master list is [docs/standards/goals.md](../../docs/standards/goals.md). Each adopted capability begins with unknown feasibility and work not started. Research Pass 1 is firmware-path characterization, not evidence that any adopted capability is built in or unlockable.
 
 | ID | Capability | Built in? | Unlock | Evidence label | Evidence basis | Evidence | Blocker or reason | Next step |
 |---|---|---|---|---|---|---|---|---|
@@ -10,13 +10,13 @@ The master list is [docs/standards/goals.md](../../docs/standards/goals.md). Eac
 
 ## STEP progress
 
-All six steps start Not started. The contributor's historical work is preserved separately and does not change project step status.
+STEP-03 is In progress after the scoped static pass; the other five steps remain Not started. This analysis does not complete firmware acquisition or establish artifact provenance.
 
 | Step | Progress |
 |---|---|
 | STEP-01 Hardware identification | Not started |
 | STEP-02 Firmware acquisition | Not started |
-| STEP-03 Firmware analysis | Not started |
+| STEP-03 Firmware analysis | In progress (scoped static Research Pass 1 complete; candidate provenance and D-31 remain unresolved) |
 | STEP-04 Boot or debug access | Not started |
 | STEP-05 Code execution | Not started |
 | STEP-06 Unlock tooling | Not started |
