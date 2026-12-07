@@ -1,14 +1,14 @@
 # Nikon COOLPIX S6300 firmware
 
-The values below distinguish contributor-reported metadata from project observations. A candidate payload was available in the private analysis workspace and used for static research; its official provenance and association with an S6300 remain unverified. The official page could not be reached on 2026-12-06; its contents and coverage are not verified. No firmware files are included in this repository.
+The values below distinguish official-source metadata, contributor-reported metadata, and project observations. A candidate payload was available in the private analysis workspace and used for static research; its exact extraction chain and cryptographic binding to the official distribution remain unverified. No firmware files are included in this repository.
 
 | Item | Value |
 |---|---|
 | Firmware version on the physical camera | UNKNOWN (contributor reports a camera running v1.1; holder and version not independently verified) |
-| Authentic firmware for this model obtained? | UNKNOWN (a candidate payload was analyzed, but authenticity and model association are not established) |
+| Authentic firmware for this model obtained? | UNKNOWN (a candidate payload was analyzed, but its exact extraction chain and authenticity are not established) |
 | `firmware/original/S6300/` | UNKNOWN (local ignored directory not inspected) |
-| Acquisition method | UNKNOWN (the Nikon source URL was contributor-reported; download date and provenance are unverified) |
-| Firmware and regional coverage | UNKNOWN |
+| Acquisition method | PARTIAL (Nikon's official page and distribution names were verified; the local extraction chain was not replayed) |
+| Firmware and regional coverage | Official page confirms the v1.0 -> v1.1 update; regional coverage remains UNKNOWN |
 
 ## Firmware files reported for this model
 
@@ -16,7 +16,8 @@ These are separate entries for the updater and the candidate payload. The update
 
 | File | Firmware version | Source URL | Download date | Provenance | Size (bytes) | SHA-256 | Hash repeated? | Stored locally at |
 |---|---|---|---|---|---:|---|---|---|
-| `F-S6300-V11W.exe` (updater) | Contributor-reported v1.1 | [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) (reported source; unreachable on 2026-12-06) | UNKNOWN | UNKNOWN (reported as Nikon-distributed; not verified) | 8508536 (reported) | UNKNOWN | UNKNOWN | Not inspected in the Research-Pass-1 workspace |
-| `S6300Update/firmware/firmware.bin` (candidate payload) | Contributor-reported v1.1; artifact version UNKNOWN | [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) (reported source; unreachable on 2026-12-06) | UNKNOWN | UNKNOWN (reported as extracted from updater; official source and extraction chain not verified) | 22151360 (independently observed) | `D0AC92E8D1EB6FBAAFD918D244BE96F4B59515B83F001A7B1F92A0BCE93A3BFD` (independently recomputed; matches reported value) | Yes | Present in private analysis workspace; excluded from Git |
+| `F-S6300-V11W.exe` (updater) | Official page identifies v1.1 | [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) (checked 2026-12-06) | UNKNOWN | Official source metadata verified; local file binding not independently replayed | 8508536 (local; matches page's byte count) | Not published by Nikon; local hash not required for candidate binding | N/A | Excluded from Git |
+| `F-S6300-V11M.dmg` (updater) | Official page identifies v1.1 | [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) (checked 2026-12-06) | UNKNOWN | Official source metadata verified; local file binding not independently replayed | 10270787 (local; matches indexed page metadata) | Not published by Nikon | N/A | Excluded from Git |
+| `S6300Update/firmware/firmware.bin` (candidate payload) | Official page names `firmware.bin`; artifact version remains UNKNOWN | [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) (checked 2026-12-06) | UNKNOWN | PARTIAL (official metadata matches; exact local extraction chain not replayed) | 22151360 (independently observed) | `D0AC92E8D1EB6FBAAFD918D244BE96F4B59515B83F001A7B1F92A0BCE93A3BFD` (independently recomputed) | Yes | Present in private analysis workspace; excluded from Git |
 
-The hash applies to the candidate payload, not the updater. The repeat confirms the digest for the inspected local file only; it does not authenticate the file, establish its firmware version or source, or prove that it came from an S6300. Download date, regional coverage, and official provenance remain UNKNOWN. D-31 is incomplete because the specifications lack sourced values and the candidate firmware's required provenance details are not established. Firmware is never committed to Git.
+The hash applies to the candidate payload, not the updater. The repeat confirms the digest for the inspected local file only; Nikon's page does not publish that digest, and the local extraction chain was not replayed in Research Pass 2A. The record therefore remains **PARTIAL PROVENANCE**, not cryptographic authentication. Firmware is never committed to Git.

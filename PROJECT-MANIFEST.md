@@ -14,7 +14,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | `models/p500/` | P500 analysis, Ghidra text logs, checksums, and scripts. Used as reference-model evidence. Stock specifications in [specifications.md](models/p500/specifications.md). |
 | `models/p510/` | P510 analysis (Phases 3-5), first-party captures, checksums, and scripts. Stock specifications in [specifications.md](models/p510/specifications.md). |
 | `models/p520/` | P520 analysis and checksums. Stock specifications in [specifications.md](models/p520/specifications.md). |
-| `models/s6300/` | S6300 intake records, an attributed contributor-history record, a project-authored static Research Pass 1 report, and candidate-payload hash/provenance notes. The candidate's official provenance remains unverified; D-31 is incomplete. |
+| `models/s6300/` | S6300 intake records, an attributed contributor-history record, project-authored Research Pass 1 and bounded Research Pass 2A reports, and candidate-payload hash/provenance notes. Complete Research Pass 2 and D-31 remain open. |
 | `comparisons/` | Cross-model comparison reports (P500/P520). |
 | `common/` | Shared tool notes, shared checksums (NX Studio), and shared reference-media analysis. |
 | `docs/history/` | Historical records: privacy audit, migration hash manifest, path map. |
@@ -87,7 +87,7 @@ P520 work to date covers the initial updater analysis and the extracted payload 
 
 ### S6300
 
-S6300 is a research target. The project-authored [Research Pass 1 report](models/s6300/analysis/S6300-research-pass-1.md) records independently reproduced offline static findings about a candidate artifact, with model-provenance qualifications. The attributed issue #29 history remains unchanged. The candidate payload's local size and SHA-256 were independently recomputed and recorded, but its official source, extraction chain, version, and association with an S6300 remain UNKNOWN. The updater was not inspected. The Nikon page could not be reached on 2026-12-06; its contents and firmware/region coverage remain UNKNOWN. The static pass does not complete D-31; capability goals remain Not started, and no physical access path is established.
+S6300 is a research target. The project-authored [Research Pass 1 report](models/s6300/analysis/S6300-research-pass-1.md) records independently reproduced offline static findings about a candidate artifact, with model-provenance qualifications. The bounded [Research Pass 2A report](models/s6300/analysis/S6300-research-pass-2a.md) adds official Nikon page metadata and consolidates evidence boundaries; it is not the complete Research Pass 2 execution. The attributed issue #29 history remains unchanged. The candidate payload's local size and SHA-256 were independently recomputed and recorded, while its exact extraction chain and authenticity remain UNKNOWN. The Nikon page was checked successfully on 2026-12-06 and confirms the model, v1.0 -> v1.1 path, updater names, and `firmware.bin`; regional coverage and payload digest remain UNKNOWN. Capability goals remain Not started, and no physical access path is established.
 
 ### Cross-model comparison
 
@@ -133,8 +133,9 @@ Excluded files remain on the researcher's local workstation and are never commit
 
 | Artifact | Size | Recorded SHA-256 | Source/provenance and decision |
 |---|---:|---|---|
-| `F-S6300-V11W.exe` (updater; contributor-reported) | 8,508,536 bytes (reported) | UNKNOWN | Contributor-reported Nikon firmware page: [download page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html), unreachable on 2026-12-06. Updater not inspected; provenance unverified; excluded. |
-| `S6300Update/firmware/firmware.bin` (candidate payload) | 22,151,360 bytes (independently observed) | `D0AC92E8D1EB6FBAAFD918D244BE96F4B59515B83F001A7B1F92A0BCE93A3BFD` | Candidate available in the private analysis workspace; reported source is the [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html), not independently verified. Hash independently recomputed and matched the reported digest. Candidate firmware; excluded from Git. See `models/s6300/checksums/S6300-candidate-payload-hash.txt`. |
+| `F-S6300-V11W.exe` (updater) | 8,508,536 bytes (local; matches official page metadata) | UNKNOWN | Official Nikon [download page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html), checked 2026-12-06. Local extraction/binding not replayed; excluded. |
+| `F-S6300-V11M.dmg` (updater) | 10,270,787 bytes (local; matches indexed official metadata) | UNKNOWN | Official Nikon [download page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html), checked 2026-12-06. Local extraction/binding not replayed; excluded. |
+| `S6300Update/firmware/firmware.bin` (candidate payload) | 22,151,360 bytes (independently observed) | `D0AC92E8D1EB6FBAAFD918D244BE96F4B59515B83F001A7B1F92A0BCE93A3BFD` | Candidate available in the private analysis workspace; official page confirms model/update/payload naming, but exact extraction chain and authenticity remain unverified. Hash independently recomputed. Candidate firmware; excluded from Git. See `models/s6300/checksums/S6300-candidate-payload-hash.txt`. |
 
 ### Shared (all models)
 
