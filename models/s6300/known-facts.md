@@ -13,3 +13,12 @@ The following are independently reproduced static observations about the analyze
 ## Facts transferred from other models
 
 None.
+
+## Official-source facts added by Research Pass 2A
+
+| Fact | Label | Source | Date |
+|---|---|---|---|
+| Nikon maintains an official COOLPIX S6300 firmware page describing the v1.0 -> v1.1 update and the Firmware version/card installation route. | CONFIRMED S6300 | [Nikon Download Center](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) | 2026-12-06 |
+| The official page identifies `F-S6300-V11W.exe`, `F-S6300-V11M.dmg`, and the contained payload name `firmware.bin`. | CONFIRMED S6300 | [Nikon Download Center](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) | 2026-12-06 |
+
+These official-source facts do not authenticate the locally analyzed payload. Nikon does not publish its payload digest on the page, and the local extraction chain was not replayed in Research Pass 2A.
