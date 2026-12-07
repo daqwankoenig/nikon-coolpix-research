@@ -1,0 +1,7 @@
+Artifact: S6300Update/firmware/firmware.bin (candidate payload; not authenticated)
+Size: 22151360 bytes
+SHA-256: D0AC92E8D1EB6FBAAFD918D244BE96F4B59515B83F001A7B1F92A0BCE93A3BFD
+Source URL (contributor-reported; page unreachable on 2026-12-06): https://downloadcenter.nikonimglib.com/en/download/fw/77.html
+Provenance: Reported as extracted from the F-S6300-V11W.exe updater; official origin, extraction chain, firmware version, and S6300 association remain UNKNOWN.
+Hash repeat: Independently recomputed during Research Pass 1; matched the previously reported digest.
+Repository decision: Candidate binary and extracted firmware are excluded from Git.

@@ -2,6 +2,8 @@
 
 Every value needs a label, a source and the component it applies to. Values remain UNKNOWN unless supported by independently reviewed model-specific evidence. The contributor report is summarized in [the issue #29 analysis record](analysis/S6300-issue-29-contributor-report.md), not accepted as confirmed hardware evidence.
 
+Research Pass 1 analyzed candidate BOOT and APP program artifacts. Their static architecture does not establish the physical camera's processor or architecture because the candidate's provenance and model association remain UNKNOWN; hardware rows below are unchanged.
+
 | Item | Value | Component | Label | Source | Unknown note |
 |---|---|---|---|---|---|
 | USB VID/PID | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | A model-specific descriptor capture or authoritative source is needed. |

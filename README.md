@@ -21,7 +21,7 @@ Goals are shared by all models. Once a goal is approved or planned for any camer
 | Nikon COOLPIX P510 | Primary research target | [models/p510/](models/p510/) |
 | Nikon COOLPIX P520 | Research target | [models/p520/](models/p520/) |
 | Nikon COOLPIX P500 | Reference model (firmware analysis used as evidence) | [models/p500/](models/p500/) |
-| Nikon COOLPIX S6300 | Research target; intake approved, contributor research not independently confirmed | [models/s6300/](models/s6300/) |
+| Nikon COOLPIX S6300 | Research target; independent static Research Pass 1 complete; candidate provenance unverified | [models/s6300/](models/s6300/) |
 
 New models are added as a new folder under `models/`, following the same structure.
 
@@ -74,6 +74,10 @@ Initial analysis of the P520 updater and its payload is available in [models/p52
 ### P500
 
 Firmware container, section, payload, and Ghidra analysis notes are in [models/p500/analysis/](models/p500/analysis/). They are reference evidence for the other models.
+
+### S6300
+
+The scoped offline static Research Pass 1 is documented in [S6300-research-pass-1.md](models/s6300/analysis/S6300-research-pass-1.md). It analyzes a candidate artifact whose official provenance has not been independently established. The pass does not complete D-31, resolve any capability, confirm camera hardware, or establish a safe physical-access path.
 
 ## Outside project reviews
 
