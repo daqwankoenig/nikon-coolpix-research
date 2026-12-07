@@ -21,7 +21,7 @@ Goals are shared by all models. Once a goal is approved or planned for any camer
 | Nikon COOLPIX P510 | Primary research target | [models/p510/](models/p510/) |
 | Nikon COOLPIX P520 | Research target | [models/p520/](models/p520/) |
 | Nikon COOLPIX P500 | Reference model (firmware analysis used as evidence) | [models/p500/](models/p500/) |
-| Nikon COOLPIX S6300 | Research target; independent static Research Pass 1 complete; candidate provenance unverified | [models/s6300/](models/s6300/) |
+| Nikon COOLPIX S6300 | Research target; static/documentary work paused pending new evidence; candidate provenance partial | [models/s6300/](models/s6300/) |
 
 New models are added as a new folder under `models/`, following the same structure.
 
@@ -77,7 +77,9 @@ Firmware container, section, payload, and Ghidra analysis notes are in [models/p
 
 ### S6300
 
-The scoped offline static Research Pass 1 is documented in [S6300-research-pass-1.md](models/s6300/analysis/S6300-research-pass-1.md). It analyzes a candidate artifact whose official provenance has not been independently established. The pass does not complete D-31, resolve any capability, confirm camera hardware, or establish a safe physical-access path.
+Research Pass 1 and Pass 2A are complete and published; the defensive Pass 2B checkpoint is complete. Static/documentary research is paused pending new evidence. The original execution-heavy Pass 2B was not performed, so execution-based Research Pass 2 and D-31 remain open. Issue #29 remains open.
+
+Start with the [defensive research checkpoint](models/s6300/analysis/S6300-defensive-research-checkpoint.md), [evidence register](models/s6300/analysis/S6300-evidence-register.md), and [coordinate-system reference](models/s6300/analysis/S6300-coordinate-systems.md). See the [Pass 1](models/s6300/analysis/S6300-research-pass-1.md) and [Pass 2A](models/s6300/analysis/S6300-research-pass-2a.md) reports for detailed evidence and qualifications. The candidate's exact official-byte binding remains unverified; no capability is resolved and no demonstrably read-only physical acquisition path is established.
 
 ## Outside project reviews
 

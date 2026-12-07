@@ -1,0 +1,30 @@
+# Nikon COOLPIX S6300 evidence register
+
+This register summarizes major claims and their current status. Candidate-static findings are not promoted to confirmed camera behavior while candidate provenance remains partial. See the [defensive research checkpoint](S6300-defensive-research-checkpoint.md), [Research Pass 1](S6300-research-pass-1.md), and [Research Pass 2A](S6300-research-pass-2a.md) for scope and qualifications.
+
+| ID | Claim | Evidence source | Classification | Status | Next evidence needed |
+|---|---|---|---|---|---|
+| E-01 | Nikon documents an S6300 v1.0-to-v1.1 update, `firmware.bin`, updater names, and a card/Firmware version route. | [Nikon firmware page](https://downloadcenter.nikonimglib.com/en/download/fw/77.html) | OFFICIAL PUBLIC SOURCE | Confirmed as public metadata | Regional/model variant documentation if needed |
+| E-02 | The local candidate's size and SHA-256 are reproducible. | [Candidate hash record](../checksums/S6300-candidate-payload-hash.txt) | PROJECT-REPRODUCED STATIC EVIDENCE | Local identity established; not authentication | Official digest or independently preserved extraction chain |
+| E-03 | The candidate is cryptographically bound to Nikon's official distribution. | Nikon page and local candidate record | UNKNOWN | Partial provenance only | Official digest or reproducible, provenance-preserved extraction |
+| E-04 | Candidate BOOT and APP contain independently analyzed update/application architecture. | [Pass 1](S6300-research-pass-1.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Accepted, candidate-scoped | Stronger candidate provenance for model attribution |
+| E-05 | The candidate's MD5-related branch is inactive for its recorded configuration. | [Pass 1](S6300-research-pass-1.md) and [Pass 2A](S6300-research-pass-2a.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Narrow candidate-specific finding | Does not establish absence of other checks |
+| E-06 | Candidate callback behavior includes a same-source reread/consistency comparison. | [Pass 1](S6300-research-pass-1.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Accepted, candidate-scoped | No independent expected-value source established |
+| E-07 | Candidate section-map construction uses seven working records. | [Pass 1](S6300-research-pass-1.md) and [Pass 2A](S6300-research-pass-2a.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Accepted, candidate-scoped | Runtime values and per-camera layout remain unknown |
+| E-08 | Candidate update processing depends on existing-media/runtime information. | [Pass 1](S6300-research-pass-1.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Accepted, candidate-scoped | Provenance-recorded camera media evidence |
+| E-09 | APP diagnostic-monitor code exists in the candidate and is conditionally registered. | [Pass 1](S6300-research-pass-1.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Candidate observation; ordinary reachability unknown | Model-specific startup/interface evidence |
+| E-10 | The normal APP Firmware version action hands off to BOOT/update processing. | [Pass 2A](S6300-research-pass-2a.md) | UNKNOWN | Open | Model-specific transition evidence |
+| E-11 | Candidate firmware transfers control to ROM entry `0xBFC00620`. | [Pass 1](S6300-research-pass-1.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Evidence ends at ROM boundary | Provenance-qualified ROM artifact or authoritative mapping |
+| E-12 | The producer of later boot/source state associated with `0xBFC09DFC` is known. | [Pass 1](S6300-research-pass-1.md) and [Pass 2A](S6300-research-pass-2a.md) | UNKNOWN | ROM/upstream state producer unresolved | ROM or upstream-stage evidence with provenance |
+| E-13 | Issue #29 reports unmodified installation and rejection of two modified images. | [Issue #29](https://github.com/daqwankoenig/nikon-coolpix-research/issues/29) and [attributed record](S6300-issue-29-contributor-report.md) | CONTRIBUTOR REPORT | Attributed; not independently reproduced | Contributor clarification with contemporaneous records |
+| E-14 | A specific mechanism explains the contributor-reported modified-image rejection. | [Pass 2A](S6300-research-pass-2a.md) | UNKNOWN | Unresolved; no mechanism proven | New provenance-qualified evidence; no bypass analysis |
+| E-15 | Header `+0x00` is named `MainAddr`, and its operational update-path meaning is established. | [Pass 2A](S6300-research-pass-2a.md) | UNKNOWN | Name recorded; semantics unresolved | Authoritative format evidence |
+| E-16 | Header `+0x40` is copied into a context field; its semantic role remains unknown. | [Pass 2A](S6300-research-pass-2a.md) | PROJECT-REPRODUCED STATIC EVIDENCE | Copy recorded; destination meaning unknown | Evidence establishing context semantics |
+| E-17 | Header `+0x44` has a proven consumer or meaning. | [Pass 2A](S6300-research-pass-2a.md) | UNKNOWN | No proven consumer | Authoritative format evidence |
+| E-18 | The opaque trailing header area is a digest, checksum, or signature. | [Pass 2A](S6300-research-pass-2a.md) | HYPOTHESIS | Unsupported; retain as unknown | Authoritative format/consumer evidence |
+| E-19 | Processor/image-engine identity is confirmed for this S6300. | [Hardware record](../hardware.md) | UNKNOWN | Unknown | Authoritative S6300-specific documentation |
+| E-20 | NAND identity and installed-media geometry are known. | [Hardware record](../hardware.md) and [Pass 2A](S6300-research-pass-2a.md) | UNKNOWN | Runtime/physical evidence unavailable | Independently existing, provenance-recorded evidence |
+| E-21 | A demonstrably read-only physical acquisition route is established. | [Safety status](../safety-status.md) | UNKNOWN | No route established | Evidence proving the complete path is non-mutating |
+| E-22 | RAW capture is built in or unlockable. | [Goals](../goals.md) | UNKNOWN | Not started | Separate, approved S6300-specific capability evidence |
+| E-23 | Focus peaking is built in or unlockable. | [Goals](../goals.md) | UNKNOWN | Not started | Separate, approved S6300-specific capability evidence |
+| E-24 | Clean HDMI is built in or unlockable. | [Goals](../goals.md) | UNKNOWN | Not started | Separate, approved S6300-specific capability evidence |

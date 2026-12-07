@@ -14,7 +14,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | `models/p500/` | P500 analysis, Ghidra text logs, checksums, and scripts. Used as reference-model evidence. Stock specifications in [specifications.md](models/p500/specifications.md). |
 | `models/p510/` | P510 analysis (Phases 3-5), first-party captures, checksums, and scripts. Stock specifications in [specifications.md](models/p510/specifications.md). |
 | `models/p520/` | P520 analysis and checksums. Stock specifications in [specifications.md](models/p520/specifications.md). |
-| `models/s6300/` | S6300 intake records, an attributed contributor-history record, project-authored Research Pass 1 and bounded Research Pass 2A reports, and candidate-payload hash/provenance notes. Complete Research Pass 2 and D-31 remain open. |
+| `models/s6300/` | S6300 intake and attributed contributor-history records; Research Pass 1, bounded Pass 2A, defensive checkpoint, concise evidence register, and coordinate reference. Static/documentary research is paused pending new evidence; execution-based Research Pass 2, D-31, and issue #29 remain open. |
 | `comparisons/` | Cross-model comparison reports (P500/P520). |
 | `common/` | Shared tool notes, shared checksums (NX Studio), and shared reference-media analysis. |
 | `docs/history/` | Historical records: privacy audit, migration hash manifest, path map. |
@@ -30,7 +30,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | P500 | Reference model | Firmware container, section, payload, and Ghidra analysis notes; text logs from Ghidra runs; P500 reference hashes; `P500Phase5BTrace.java`. P500 findings are reference evidence only. |
 | P510 | Primary research target | Phase 3-5 reports, known-facts and status records, PTP `GetDeviceInfo` capture and client source, board and component research, hashes. No authentic P510 firmware has been acquired. |
 | P520 | Research target | Initial and payload analysis of the P520 updater; P520 reference hashes. Compared against P500 in `comparisons/`. |
-| S6300 | Research target | Intake records, attributed issue #29 history, static Research Pass 1 report, and candidate-payload checksum/provenance record. Candidate authenticity/model association and source provenance remain unknown; no firmware binary is included. |
+| S6300 | Research target | Intake records, attributed issue #29 history, Research Pass 1, Pass 2A, defensive checkpoint, and candidate-payload checksum/provenance record. Candidate provenance remains partial; current static/documentary research is paused pending new evidence; D-31 remains open; no firmware binary is included. |
 
 **Evidence rule:** findings are model-scoped. A conclusion about one model is only a hypothesis for another model until it is independently verified.
 
@@ -87,7 +87,7 @@ P520 work to date covers the initial updater analysis and the extracted payload 
 
 ### S6300
 
-S6300 is a research target. The project-authored [Research Pass 1 report](models/s6300/analysis/S6300-research-pass-1.md) records independently reproduced offline static findings about a candidate artifact, with model-provenance qualifications. The bounded [Research Pass 2A report](models/s6300/analysis/S6300-research-pass-2a.md) adds official Nikon page metadata and consolidates evidence boundaries; it is not the complete Research Pass 2 execution. The attributed issue #29 history remains unchanged. The candidate payload's local size and SHA-256 were independently recomputed and recorded, while its exact extraction chain and authenticity remain UNKNOWN. The Nikon page was checked successfully on 2026-12-06 and confirms the model, v1.0 -> v1.1 path, updater names, and `firmware.bin`; regional coverage and payload digest remain UNKNOWN. Capability goals remain Not started, and no physical access path is established.
+S6300 is a research target. The project-authored [Research Pass 1 report](models/s6300/analysis/S6300-research-pass-1.md) records independently reproduced offline static findings about a candidate artifact, with model-provenance qualifications. The bounded [Research Pass 2A report](models/s6300/analysis/S6300-research-pass-2a.md) adds official Nikon page metadata and consolidates evidence boundaries. The [defensive research checkpoint](models/s6300/analysis/S6300-defensive-research-checkpoint.md) records that static/documentary work is paused pending new evidence; the original execution-heavy Pass 2B was not performed, and execution-based Research Pass 2 and D-31 remain open. The [evidence register](models/s6300/analysis/S6300-evidence-register.md) and [coordinate-system reference](models/s6300/analysis/S6300-coordinate-systems.md) provide concise public summaries. Issue #29 remains open and its contributor history is unchanged. The candidate payload's local size and SHA-256 were independently reproduced, but exact extraction chain and authenticity remain unverified (partial provenance). Nikon's page confirms the model, v1.0 -> v1.1 path, updater names, and `firmware.bin`; regional coverage and a Nikon-published payload digest remain unknown. Capability goals remain Not started, and no demonstrably read-only physical access path is established.
 
 ### Cross-model comparison
 
