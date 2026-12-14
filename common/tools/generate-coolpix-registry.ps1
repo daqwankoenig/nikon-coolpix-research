@@ -89,6 +89,229 @@ foreach ($historyUrl in $ProductHistoryUrls) {
     }
 }
 
+function Get-NikonPageText {
+    param(
+        [string]$Url,
+        [string]$ExpectedArticleId,
+        [string]$ExpectedTitle,
+        [string]$SourceName
+    )
+
+    $webClient = New-Object System.Net.WebClient
+    $webClient.Encoding = [System.Text.Encoding]::UTF8
+    try {
+        $content = $webClient.DownloadString($Url)
+    }
+    catch {
+        throw "$SourceName could not be retrieved: $($_.Exception.Message)"
+    }
+    finally {
+        $webClient.Dispose()
+    }
+
+    $text = [regex]::Replace($content, "<[^>]+>", " ")
+    $text = [System.Web.HttpUtility]::HtmlDecode($text)
+    $text = ([regex]::Replace($text, "\s+", " ")).Trim()
+
+    if (-not [string]::IsNullOrWhiteSpace($ExpectedArticleId) -and
+        $text -notmatch [regex]::Escape($ExpectedArticleId)) {
+        throw "$SourceName did not contain expected article ID $ExpectedArticleId. Source structure may have changed."
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($ExpectedTitle) -and
+        $text -notmatch [regex]::Escape($ExpectedTitle)) {
+        throw "$SourceName did not contain expected title '$ExpectedTitle'. Source structure may have changed."
+    }
+
+    return $text
+}
+
+function Get-JapanCoolpixCompatibilityIdentities {
+    param(
+        [string]$Text,
+        [string]$CoolpixStartMarker,
+        [string]$CoolpixEndMarker,
+        [string]$SourceName
+    )
+
+    $start = $Text.IndexOf($CoolpixStartMarker, [System.StringComparison]::Ordinal)
+    $end = $Text.IndexOf($CoolpixEndMarker, [System.StringComparison]::Ordinal)
+
+    if ($start -lt 0 -or $end -lt 0 -or $end -le $start) {
+        throw "$SourceName did not contain the expected COOLPIX-to-section boundaries."
+    }
+
+    $coolpixText = $Text.Substring($start, $end - $start)
+    $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|E[0-9]+[A-Za-z]*|SQ|[0-9]{3,4})(?![A-Za-z0-9])"
+    $matches = [regex]::Matches($coolpixText, $pattern)
+    $names = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+
+    foreach ($match in $matches) {
+        [void]$names.Add("COOLPIX " + $match.Value)
+    }
+
+    if ($names.Count -lt 1) {
+        throw "$SourceName contained no recognizable identities in its COOLPIX section."
+    }
+
+    return [PSCustomObject]@{
+        Names = $names
+        RawOccurrences = $matches.Count
+    }
+}
+
+function Get-EuropeCoolpixSupportIdentities {
+    param(
+        [string]$Text,
+        [string]$CoolpixStartMarker,
+        [string]$CoolpixEndMarker,
+        [string]$SourceName
+    )
+
+    $start = $Text.IndexOf($CoolpixStartMarker, [System.StringComparison]::Ordinal)
+    $end = $Text.IndexOf($CoolpixEndMarker, [System.StringComparison]::Ordinal)
+
+    if ($start -lt 0 -or $end -lt 0 -or $end -le $start) {
+        throw "$SourceName did not contain the expected COOLPIX-to-footer boundaries."
+    }
+
+    $coolpixText = $Text.Substring($start, $end - $start)
+    $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|[0-9]{3,4}|SQ)(?![A-Za-z0-9])"
+    $matches = [regex]::Matches($coolpixText, $pattern)
+    $names = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+
+    foreach ($match in $matches) {
+        [void]$names.Add("COOLPIX " + $match.Value)
+    }
+
+    if ($coolpixText -match "(?i)\bA\s+EN-EL20\b") {
+        [void]$names.Add("COOLPIX A")
+    }
+    elseif ($coolpixText -match "(?i)\bA\s+UC-E16\b") {
+        [void]$names.Add("COOLPIX A")
+    }
+
+    if ($names.Count -lt 1) {
+        throw "$SourceName contained no recognizable identities in its COOLPIX section."
+    }
+
+    return [PSCustomObject]@{
+        Names = $names
+        RawOccurrences = $matches.Count + ([regex]::Matches($coolpixText, "(?i)\bA\s+(?:EN-EL20|UC-E16)\b").Count)
+    }
+}
+
+$nxStudioUrl = "https://nij.nikon.com/support/faq/products/article?articleNo=000060833"
+$viewNxUrl = "https://search.nikon-image.com/support/faq/products/article?articleNo=000054105"
+$usbUrl = "https://www.nikonimgsupport.com/eu/BV_article?configured=1&setRedirect=true&articleNo=000045149&ctry=gb&lang=en_GB"
+$powerUrl = "https://www.nikonimgsupport.com/eu/BV_article?configured=1&setRedirect=true&articleNo=000044961&ctry=gb&lang=en_GB"
+$legacyManualUrl = "https://nikonimglib.com/ManDL/index.html.en"
+
+$nxStudioText = Get-NikonPageText `
+    -Url $nxStudioUrl `
+    -ExpectedArticleId "000060833" `
+    -ExpectedTitle "" `
+    -SourceName "Nikon Imaging Japan NX Studio compatibility list"
+$nxStudioExtraction = Get-JapanCoolpixCompatibilityIdentities `
+    -Text $nxStudioText `
+    -CoolpixStartMarker "COOLPIX" `
+    -CoolpixEndMarker "KeyMission" `
+    -SourceName "Nikon Imaging Japan NX Studio compatibility list"
+
+$viewNxText = Get-NikonPageText `
+    -Url $viewNxUrl `
+    -ExpectedArticleId "000054105" `
+    -ExpectedTitle "" `
+    -SourceName "Nikon Imaging Japan FINAL ViewNX-i compatibility list"
+$viewNxExtraction = Get-JapanCoolpixCompatibilityIdentities `
+    -Text $viewNxText `
+    -CoolpixStartMarker "COOLPIX" `
+    -CoolpixEndMarker "KeyMission" `
+    -SourceName "Nikon Imaging Japan FINAL ViewNX-i compatibility list"
+
+$usbText = Get-NikonPageText `
+    -Url $usbUrl `
+    -ExpectedArticleId "000045149" `
+    -ExpectedTitle "Which Nikon USB cable do I need for my digital camera?" `
+    -SourceName "Nikon Europe USB-cable compatibility matrix"
+$usbExtraction = Get-EuropeCoolpixSupportIdentities `
+    -Text $usbText `
+    -CoolpixStartMarker "COOLPIX A" `
+    -CoolpixEndMarker "Previously viewed answers" `
+    -SourceName "Nikon Europe USB-cable compatibility matrix"
+
+$powerText = Get-NikonPageText `
+    -Url $powerUrl `
+    -ExpectedArticleId "000044961" `
+    -ExpectedTitle "COOLPIX and Action Camera Battery, Charger and AC Adapter Compatibility" `
+    -SourceName "Nikon Europe battery / charger / AC-adapter compatibility matrix"
+$powerExtraction = Get-EuropeCoolpixSupportIdentities `
+    -Text $powerText `
+    -CoolpixStartMarker "COOLPIX A" `
+    -CoolpixEndMarker "*Optional item" `
+    -SourceName "Nikon Europe battery / charger / AC-adapter compatibility matrix"
+
+$batch2SourceNames = [ordered]@{}
+$batch2SourceNames["NX Studio"] = [PSCustomObject]@{
+    Family = "Nikon Imaging Japan NX Studio compatibility"
+    Url = $nxStudioUrl
+    Extraction = $nxStudioExtraction
+}
+$batch2SourceNames["ViewNX-i"] = [PSCustomObject]@{
+    Family = "Nikon Imaging Japan FINAL ViewNX-i compatibility"
+    Url = $viewNxUrl
+    Extraction = $viewNxExtraction
+}
+$batch2SourceNames["USB"] = [PSCustomObject]@{
+    Family = "Nikon Europe USB-cable compatibility"
+    Url = $usbUrl
+    Extraction = $usbExtraction
+}
+$batch2SourceNames["Power"] = [PSCustomObject]@{
+    Family = "Nikon Europe battery / charger / AC-adapter compatibility"
+    Url = $powerUrl
+    Extraction = $powerExtraction
+}
+
+$batch2SupportRecords = @{}
+foreach ($sourceEntry in $batch2SourceNames.Values) {
+    foreach ($name in $sourceEntry.Extraction.Names) {
+        if (-not $batch2SupportRecords.ContainsKey($name)) {
+            $batch2SupportRecords[$name] = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+        }
+        [void]$batch2SupportRecords[$name].Add($sourceEntry.Url)
+    }
+}
+
+$batch2ApprovedIdentityEvidence = @{
+    "COOLPIX L24" = @(
+        $usbUrl,
+        $powerUrl,
+        "https://www.nikonusa.com/p/coolpix-l24/26240/overview",
+        "https://www.nikonusa.com/press-room/nikons-newest-coolpix-digital",
+        "https://www.nikonusa.com/pdf/manuals/kie88335f7869dfuejdl=-cww2/L24_EN.pdf"
+    )
+    "COOLPIX L310" = @(
+        $usbUrl,
+        "https://www.nikonusa.com/p/coolpix-l310/26331/overview",
+        "https://www.nikonusa.com/pdf/manuals/coolpix/L310_EN.pdf"
+    )
+    "COOLPIX S3200" = @(
+        $usbUrl,
+        $powerUrl,
+        "https://www.nikonusa.com/p/coolpix-s3200/26339/overview"
+    )
+}
+
+foreach ($approvedName in $batch2ApprovedIdentityEvidence.Keys) {
+    if (-not $batch2SupportRecords.ContainsKey($approvedName)) {
+        $batch2SupportRecords[$approvedName] = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    }
+    foreach ($evidenceUrl in $batch2ApprovedIdentityEvidence[$approvedName]) {
+        [void]$batch2SupportRecords[$approvedName].Add($evidenceUrl)
+    }
+}
+
 if ($historyRecords.Count -lt 1) {
     throw "No strict Nikon Product History camera identities were discovered."
 }
@@ -99,9 +322,33 @@ $allNames = [System.Collections.Generic.HashSet[string]]::new(
 foreach ($name in $downloadRecords.Keys) { [void]$allNames.Add($name) }
 foreach ($name in $historyRecords.Keys) { [void]$allNames.Add($name) }
 
+$batch1Names = [System.Collections.Generic.HashSet[string]]::new(
+    [System.StringComparer]::Ordinal
+)
+foreach ($name in $allNames) { [void]$batch1Names.Add($name) }
+
 $downloadOnlyCount = @($allNames | Where-Object { $downloadRecords.ContainsKey($_) -and -not $historyRecords.ContainsKey($_) }).Count
 $historyOnlyCount = @($allNames | Where-Object { $historyRecords.ContainsKey($_) -and -not $downloadRecords.ContainsKey($_) }).Count
 $bothCount = @($allNames | Where-Object { $downloadRecords.ContainsKey($_) -and $historyRecords.ContainsKey($_) }).Count
+
+$batch2Union = [System.Collections.Generic.HashSet[string]]::new(
+    [System.StringComparer]::Ordinal
+)
+foreach ($sourceEntry in $batch2SourceNames.Values) {
+    foreach ($name in $sourceEntry.Extraction.Names) {
+        [void]$batch2Union.Add($name)
+    }
+}
+foreach ($approvedName in $batch2ApprovedIdentityEvidence.Keys) {
+    [void]$batch2Union.Add($approvedName)
+    [void]$allNames.Add($approvedName)
+}
+
+$batch2OverlapCount = @($batch2Union | Where-Object { $batch1Names.Contains($_) }).Count
+$batch2AbsentNames = @($batch2Union | Where-Object { -not $batch1Names.Contains($_) } | Sort-Object)
+$existingIdentityProvenanceCount = @(
+    $batch1Names | Where-Object { $batch2SupportRecords.ContainsKey($_) }
+).Count
 
 $approvedVariants = @{
     "COOLPIX S7c" = [PSCustomObject]@{ Canonical = "COOLPIX S7"; Distinction = "Wireless / COOLPIX CONNECT variant" }
@@ -197,6 +444,35 @@ foreach ($name in ($allNames | Sort-Object)) {
         $sourceFamilies.Add("Nikon Product History")
     }
 
+    foreach ($sourceEntry in $batch2SourceNames.Values) {
+        if ($sourceEntry.Extraction.Names.Contains($name)) {
+            $sources.Add("[$($sourceEntry.Family)]($($sourceEntry.Url))")
+            $sourceFamilies.Add($sourceEntry.Family)
+        }
+    }
+
+    if ($batch2ApprovedIdentityEvidence.ContainsKey($name)) {
+        foreach ($evidenceUrl in $batch2ApprovedIdentityEvidence[$name]) {
+            if ($evidenceUrl -eq $usbUrl) {
+                continue
+            }
+            if ($evidenceUrl -eq $powerUrl) {
+                continue
+            }
+            $label = "Nikon USA product or launch evidence"
+            if ($evidenceUrl -match "/pdf/manuals/") {
+                $label = "Nikon USA product manual"
+            }
+            elseif ($evidenceUrl -match "/p/coolpix-") {
+                $label = "Nikon USA archived product page"
+            }
+            elseif ($evidenceUrl -match "/press-room/") {
+                $label = "Nikon USA launch evidence"
+            }
+            $sources.Add("[$label]($evidenceUrl)")
+        }
+    }
+
     $sourceText = ($sources -join "; ")
     $sourceFamilyText = ($sourceFamilies -join "; ")
     $researchExists = "No"
@@ -231,10 +507,21 @@ $lines.Add("| Download Center only | $downloadOnlyCount |")
 $lines.Add("| Product History only | $historyOnlyCount |")
 $lines.Add("| Supported by both source families | $bothCount |")
 $lines.Add("| Approved canonical/variant relationships | $($approvedVariants.Count) |")
+$lines.Add("| NX Studio extracted identities | $($nxStudioExtraction.Names.Count) |")
+$lines.Add("| FINAL ViewNX-i extracted identities | $($viewNxExtraction.Names.Count) |")
+$lines.Add("| Nikon Europe USB matrix extracted identities | $($usbExtraction.Names.Count) |")
+$lines.Add("| Nikon Europe power matrix extracted identities | $($powerExtraction.Names.Count) |")
+$lines.Add("| Batch 2 distinct union identities | $($batch2Union.Count) |")
+$lines.Add("| Batch 2 union overlap with original 216 baseline | $batch2OverlapCount |")
+$lines.Add("| Existing identities receiving Batch 2 corroboration | $existingIdentityProvenanceCount |")
 $lines.Add("")
 $lines.Add("## Source scope")
 $lines.Add("")
 $lines.Add("This catalog combines independently established identities from the surveyed Nikon Download Center `Compact Digital Cameras` product index and Nikon Product History decade pages for 1990, 2000, and 2010. The Product History-only section is a catalog expansion; it does not claim complete historical COOLPIX coverage.")
+$lines.Add("")
+$lines.Add("Batch 2 source coverage is limited to source-specific parsers for the Nikon Imaging Japan NX Studio compatibility list, FINAL ViewNX-i compatibility list, Nikon Europe USB-cable compatibility matrix, and Nikon Europe battery/charger/AC-adapter compatibility matrix. The legacy Nikon manual page at [$legacyManualUrl]($legacyManualUrl) was surveyed but is mechanically unsuitable for reliable bulk COOLPIX enumeration and has no parser.")
+$lines.Add("")
+$lines.Add("Batch 2 provenance is identity-level and does not change canonical/variant semantics. The unresolved Nikon support-table occurrences COOLPIX S225 and COOLPIX A1100 are not catalog identities and receive no registry rows.")
 $lines.Add("")
 $lines.Add("Canonical/variant relationships are restricted to the seven explicit Product/Spec-approved mappings in this generator. A variant is not an alias: both exact Nikon product identities remain catalog entries.")
 $lines.Add("")
@@ -253,6 +540,16 @@ if ($DryRun) {
     Write-Output "Product History only: $historyOnlyCount"
     Write-Output "Supported by both: $bothCount"
     Write-Output "Approved canonical/variant relationships: $($approvedVariants.Count)"
+    Write-Output "NX Studio extracted identities: $($nxStudioExtraction.Names.Count)"
+    Write-Output "FINAL ViewNX-i extracted identities: $($viewNxExtraction.Names.Count)"
+    Write-Output "Nikon Europe USB matrix extracted identities: $($usbExtraction.Names.Count)"
+    Write-Output "Nikon Europe power matrix extracted identities: $($powerExtraction.Names.Count)"
+    Write-Output "Batch 2 distinct union identities: $($batch2Union.Count)"
+    Write-Output "Batch 2 union overlap with original 216 baseline: $batch2OverlapCount"
+    Write-Output "Existing identities receiving Batch 2 corroboration: $existingIdentityProvenanceCount"
+    Write-Output "Batch 2 identities absent from original 216 baseline: $($batch2AbsentNames.Count)"
+    Write-Output "Additional absent identities: $($batch2AbsentNames -join '; ')"
+    Write-Output "Legacy manual page: mechanically unsupported; no parser"
     Write-Output "Would update: $RegistryPath"
     return
 }
