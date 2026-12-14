@@ -442,6 +442,74 @@ $approvedVariants = @{
     "COOLPIX AW110s" = [PSCustomObject]@{ Canonical = "COOLPIX AW110"; Distinction = "Regional/configuration variant; Nikon explicitly documents lack of POI information and world map relative to COOLPIX AW110" }
 }
 
+$approvedHistoricalIdentities = @{
+    "COOLPIX E100" = "COOLPIX 100"
+    "COOLPIX E2000" = "COOLPIX 2000"
+    "COOLPIX E2100" = "COOLPIX 2100"
+    "COOLPIX E2200" = "COOLPIX 2200"
+    "COOLPIX E2500" = "COOLPIX 2500"
+    "COOLPIX E300" = "COOLPIX 300"
+    "COOLPIX E3100" = "COOLPIX 3100"
+    "COOLPIX E3200" = "COOLPIX 3200"
+    "COOLPIX E3500" = "COOLPIX 3500"
+    "COOLPIX E3700" = "COOLPIX 3700"
+    "COOLPIX E4100" = "COOLPIX 4100"
+    "COOLPIX E4200" = "COOLPIX 4200"
+    "COOLPIX E4300" = "COOLPIX 4300"
+    "COOLPIX E4500" = "COOLPIX 4500"
+    "COOLPIX E4800" = "COOLPIX 4800"
+    "COOLPIX E5000" = "COOLPIX 5000"
+    "COOLPIX E5200" = "COOLPIX 5200"
+    "COOLPIX E5400" = "COOLPIX 5400"
+    "COOLPIX E5600" = "COOLPIX 5600"
+    "COOLPIX E5700" = "COOLPIX 5700"
+    "COOLPIX E5900" = "COOLPIX 5900"
+    "COOLPIX E600" = "COOLPIX 600"
+    "COOLPIX E700" = "COOLPIX 700"
+    "COOLPIX E7600" = "COOLPIX 7600"
+    "COOLPIX E775" = "COOLPIX 775"
+    "COOLPIX E7900" = "COOLPIX 7900"
+    "COOLPIX E800" = "COOLPIX 800"
+    "COOLPIX E8400" = "COOLPIX 8400"
+    "COOLPIX E8700" = "COOLPIX 8700"
+    "COOLPIX E880" = "COOLPIX 880"
+    "COOLPIX E8800" = "COOLPIX 8800"
+    "COOLPIX E885" = "COOLPIX 885"
+    "COOLPIX E900" = "COOLPIX 900"
+    "COOLPIX E910" = "COOLPIX 910"
+    "COOLPIX E950" = "COOLPIX 950"
+    "COOLPIX E990" = "COOLPIX 990"
+    "COOLPIX E995" = "COOLPIX 995"
+}
+
+$approvedAdditionalCanonicalIdentities = @(
+    "COOLPIX 910"
+    "COOLPIX 7900"
+    "COOLPIX 8400"
+    "COOLPIX P1"
+    "COOLPIX S1000pj"
+    "COOLPIX S203"
+)
+
+$approvedCanonicalIdentityEvidence = @{
+    "COOLPIX 910" = @(
+        "https://nij.nikon.com/cms/support/manual/coolpix/E910_%2810%2902.pdf"
+    )
+}
+
+$approvedHistoricalIdentityEvidence = @{
+    "COOLPIX E910" = @(
+        "https://nij.nikon.com/cms/support/manual/coolpix/E910_%2810%2902.pdf"
+    )
+}
+
+foreach ($name in $approvedAdditionalCanonicalIdentities) {
+    [void]$allNames.Add($name)
+}
+foreach ($name in $approvedHistoricalIdentities.Keys) {
+    [void]$allNames.Add($name)
+}
+
 $canonicalNames = [System.Collections.Generic.HashSet[string]]::new(
     [System.StringComparer]::Ordinal
 )
@@ -449,6 +517,9 @@ $canonicalNames = [System.Collections.Generic.HashSet[string]]::new(
 foreach ($name in $allNames) {
     if ($approvedVariants.ContainsKey($name)) {
         [void]$canonicalNames.Add($approvedVariants[$name].Canonical)
+    }
+    elseif ($approvedHistoricalIdentities.ContainsKey($name)) {
+        [void]$canonicalNames.Add($approvedHistoricalIdentities[$name])
     }
     else {
         [void]$canonicalNames.Add($name)
@@ -507,6 +578,11 @@ foreach ($name in ($allNames | Sort-Object)) {
         $relationship = "Variant of $($approvedVariants[$name].Canonical)"
         $distinction = $approvedVariants[$name].Distinction
     }
+    elseif ($approvedHistoricalIdentities.ContainsKey($name)) {
+        $canonical = $approvedHistoricalIdentities[$name]
+        $relationship = "Alternate historical identity of $canonical"
+        $distinction = "Approved historical identity relationship; no meaning inferred for 'E'"
+    }
 
     $family = "UNKNOWN"
     $sources = [System.Collections.Generic.List[string]]::new()
@@ -555,6 +631,20 @@ foreach ($name in ($allNames | Sort-Object)) {
         }
     }
 
+    if ($approvedCanonicalIdentityEvidence.ContainsKey($name)) {
+        foreach ($evidenceUrl in $approvedCanonicalIdentityEvidence[$name]) {
+            $sources.Add("[Nikon Imaging Japan instruction manual]($evidenceUrl)")
+            $sourceFamilies.Add("Nikon Imaging Japan instruction manual")
+        }
+    }
+
+    if ($approvedHistoricalIdentityEvidence.ContainsKey($name)) {
+        foreach ($evidenceUrl in $approvedHistoricalIdentityEvidence[$name]) {
+            $sources.Add("[Nikon Imaging Japan instruction manual]($evidenceUrl)")
+            $sourceFamilies.Add("Nikon Imaging Japan instruction manual")
+        }
+    }
+
     $sourceText = ($sources -join "; ")
     $sourceFamilyText = ($sourceFamilies -join "; ")
     $researchExists = "No"
@@ -588,7 +678,8 @@ $lines.Add("| Canonical COOLPIX models | $($canonicalNames.Count) |")
 $lines.Add("| Download Center only | $downloadOnlyCount |")
 $lines.Add("| Product History only | $historyOnlyCount |")
 $lines.Add("| Supported by both source families | $bothCount |")
-$lines.Add("| Approved canonical/variant relationships | $($approvedVariants.Count) |")
+$lines.Add("| Approved variants | $($approvedVariants.Count) |")
+$lines.Add("| Alternate historical identities | $($approvedHistoricalIdentities.Count) |")
 $lines.Add("| NX Studio extracted identities | $($nxStudioExtraction.Names.Count) |")
 $lines.Add("| FINAL ViewNX-i extracted identities | $($viewNxExtraction.Names.Count) |")
 $lines.Add("| Nikon Europe USB matrix extracted identities | $($usbExtraction.Names.Count) |")
@@ -603,9 +694,11 @@ $lines.Add("This catalog combines independently established identities from the 
 $lines.Add("")
 $lines.Add("Batch 2 source coverage is limited to source-specific parsers for the Nikon Imaging Japan NX Studio compatibility list, FINAL ViewNX-i compatibility list, Nikon Europe USB-cable compatibility matrix, and Nikon Europe battery/charger/AC-adapter compatibility matrix. The legacy Nikon manual page at [$legacyManualUrl]($legacyManualUrl) was surveyed but is mechanically unsuitable for reliable bulk COOLPIX enumeration and has no parser.")
 $lines.Add("")
-$lines.Add("Batch 2 provenance is identity-level and does not change canonical/variant semantics. The unresolved Nikon support-table occurrences COOLPIX S225 and COOLPIX A1100 are not catalog identities and receive no registry rows.")
+$lines.Add("Batch 2 provenance is identity-level and does not change canonical, variant, or alternate historical identity semantics. The unresolved Nikon support-table occurrences COOLPIX S225 and COOLPIX A1100 are not catalog identities and receive no registry rows.")
 $lines.Add("")
-$lines.Add("Canonical/variant relationships are restricted to the seven explicit Product/Spec-approved mappings in this generator. A variant is not an alias: both exact Nikon product identities remain catalog entries.")
+$lines.Add("Canonical/variant relationships are restricted to the seven explicit Product/Spec-approved variant mappings in this generator. The 37 alternate historical identities are a separate explicit Product/Spec-approved mapping set; no prefix-based relationship inference is performed. Both exact identities remain catalog entries.")
+$lines.Add("")
+$lines.Add("The COOLPIX 910 / E910 identity relationship is supported by the Nikon Imaging Japan [E910 instruction manual](https://nij.nikon.com/cms/support/manual/coolpix/E910_%2810%2902.pdf); the manual itself is not stored in this repository.")
 $lines.Add("")
 $lines.Add("Catalog-only entries do not have model folders. Existing research records remain authoritative for model-specific research state, specifications, firmware records, findings, goals, and safety status.")
 $lines.Add("")
@@ -621,7 +714,8 @@ if ($DryRun) {
     Write-Output "Download Center only: $downloadOnlyCount"
     Write-Output "Product History only: $historyOnlyCount"
     Write-Output "Supported by both: $bothCount"
-    Write-Output "Approved canonical/variant relationships: $($approvedVariants.Count)"
+    Write-Output "Approved variants: $($approvedVariants.Count)"
+    Write-Output "Alternate historical identities: $($approvedHistoricalIdentities.Count)"
     Write-Output "NX Studio extracted identities: $($nxStudioExtraction.Names.Count)"
     Write-Output "FINAL ViewNX-i extracted identities: $($viewNxExtraction.Names.Count)"
     Write-Output "Nikon Europe USB matrix extracted identities: $($usbExtraction.Names.Count)"
