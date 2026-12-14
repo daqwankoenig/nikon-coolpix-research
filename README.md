@@ -23,7 +23,7 @@ Goals are shared by all models. Once a goal is approved or planned for any camer
 | Nikon COOLPIX P500 | Reference model (firmware analysis used as evidence) | [models/p500/](models/p500/) |
 | Nikon COOLPIX S6300 | Research target; static/documentary work paused pending new evidence; candidate provenance partial | [models/s6300/](models/s6300/) |
 
-New models are added as a new folder under `models/`, following the same structure.
+The [model registry](docs/standards/model-registry.md) catalogs COOLPIX models independently identified from surveyed authoritative Nikon sources. Under D-12, cataloging a model does not create a `models/<model>/` research folder; a folder is created only after a research commitment and the applicable intake process.
 
 ## Goal status by model
 
