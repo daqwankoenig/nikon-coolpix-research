@@ -123,7 +123,10 @@ function Get-NikonPageText {
         throw "$SourceName did not contain expected title '$ExpectedTitle'. Source structure may have changed."
     }
 
-    return $text
+    return [PSCustomObject]@{
+        Text = $text
+        Content = $content
+    }
 }
 
 function Get-JapanCoolpixCompatibilityIdentities {
@@ -142,7 +145,7 @@ function Get-JapanCoolpixCompatibilityIdentities {
     }
 
     $coolpixText = $Text.Substring($start, $end - $start)
-    $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|E[0-9]+[A-Za-z]*|SQ|[0-9]{3,4})(?![A-Za-z0-9])"
+    $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*(?:pj|c|s)?|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj|c|s)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|E[0-9]+[A-Za-z]*|SQ|A)(?![A-Za-z0-9])"
     $matches = [regex]::Matches($coolpixText, $pattern)
     $names = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
 
@@ -163,41 +166,129 @@ function Get-JapanCoolpixCompatibilityIdentities {
 function Get-EuropeCoolpixSupportIdentities {
     param(
         [string]$Text,
-        [string]$CoolpixStartMarker,
-        [string]$CoolpixEndMarker,
+        [string]$Content,
+        [string]$MatrixKind,
         [string]$SourceName
     )
 
-    $start = $Text.IndexOf($CoolpixStartMarker, [System.StringComparison]::Ordinal)
-    $end = $Text.IndexOf($CoolpixEndMarker, [System.StringComparison]::Ordinal)
-
-    if ($start -lt 0 -or $end -lt 0 -or $end -le $start) {
-        throw "$SourceName did not contain the expected COOLPIX-to-footer boundaries."
-    }
-
-    $coolpixText = $Text.Substring($start, $end - $start)
-    $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|[0-9]{3,4}|SQ)(?![A-Za-z0-9])"
-    $matches = [regex]::Matches($coolpixText, $pattern)
     $names = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    $rawOccurrences = 0
 
-    foreach ($match in $matches) {
-        [void]$names.Add("COOLPIX " + $match.Value)
+    function Convert-TableText([string]$Html) {
+        $plain = [regex]::Replace($Html, "<[^>]+>", " ")
+        $plain = [System.Web.HttpUtility]::HtmlDecode($plain)
+        return ([regex]::Replace($plain, "\s+", " ")).Trim()
     }
 
-    if ($coolpixText -match "(?i)\bA\s+EN-EL20\b") {
-        [void]$names.Add("COOLPIX A")
+    function Add-CameraTokens([string]$CameraText, [bool]$AllowBareNumbers, [System.Collections.Generic.HashSet[string]]$Names) {
+        $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*(?:pj|c|s)?|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj|c|s)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|E[0-9]+[A-Za-z]*|SQ|A)(?![A-Za-z0-9])"
+
+        if ($AllowBareNumbers) {
+            $pattern = "(?<![A-Za-z0-9])(?:A[0-9]+[A-Za-z]*(?:pj|c|s)?|B[0-9]+[A-Za-z]*|P[0-9]+[A-Za-z]*|S[0-9]+[A-Za-z]*(?:pj|c|s)?|AW[0-9]+[A-Za-z]*|L[0-9]+[A-Za-z]*|W[0-9]+[A-Za-z]*|E[0-9]+[A-Za-z]*|SQ|A|[0-9]{3,4})(?![A-Za-z0-9])"
+        }
+
+        foreach ($match in [regex]::Matches($CameraText, $pattern)) {
+            [void]$Names.Add("COOLPIX " + $match.Value)
+        }
+        return [regex]::Matches($CameraText, $pattern).Count
     }
-    elseif ($coolpixText -match "(?i)\bA\s+UC-E16\b") {
-        [void]$names.Add("COOLPIX A")
+
+    if ($MatrixKind -eq "USB") {
+        $tableMatches = [regex]::Matches(
+            $Content,
+            '<table\b[^>]*class="[^"]*dotted_table[^"]*"[^>]*>.*?</table>',
+            [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+        )
+
+        if ($tableMatches.Count -lt 1) {
+            throw "$SourceName did not contain the expected Nikon USB matrix tables."
+        }
+
+        foreach ($tableMatch in $tableMatches) {
+            $rowMatches = [regex]::Matches(
+                $tableMatch.Value,
+                '<tr\b[^>]*>.*?</tr>',
+                [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+            )
+            if ($rowMatches.Count -lt 1) { continue }
+
+            $headerCells = [regex]::Matches(
+                $rowMatches[0].Value,
+                '<td\b[^>]*>(.*?)</td>',
+                [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+            )
+            if ($headerCells.Count -lt 1) { continue }
+
+            $header = Convert-TableText($headerCells[0].Groups[1].Value)
+            if ($header -notmatch "^COOLPIX(?:\s|$)") { continue }
+
+            $allowBareNumbers = $header -match "(?i)^COOLPIX\s+Other Models$"
+
+            for ($rowIndex = 1; $rowIndex -lt $rowMatches.Count; $rowIndex++) {
+                $cells = [regex]::Matches(
+                    $rowMatches[$rowIndex].Value,
+                    '<td\b[^>]*>(.*?)</td>',
+                    [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+                )
+                if ($cells.Count -lt 1) { continue }
+
+                $cameraText = Convert-TableText($cells[0].Groups[1].Value)
+                $rawOccurrences += Add-CameraTokens $cameraText $allowBareNumbers $names
+            }
+        }
+    }
+    elseif ($MatrixKind -eq "Power") {
+        $tableMatch = [regex]::Match(
+            $Content,
+            '<table\b[^>]*class="[^"]*dotted_table[^"]*"[^>]*>.*?</table>',
+            [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+        )
+        if (-not $tableMatch.Success) {
+            throw "$SourceName did not contain the expected Nikon power-matrix table."
+        }
+
+        $currentCoolpixCategory = $false
+        $allowBareNumbers = $false
+        foreach ($rowMatch in [regex]::Matches(
+            $tableMatch.Value,
+            '<tr\b[^>]*>.*?</tr>',
+            [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+        )) {
+            $cells = [regex]::Matches(
+                $rowMatch.Value,
+                '<td\b[^>]*>(.*?)</td>',
+                [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor [System.Text.RegularExpressions.RegexOptions]::Singleline
+            )
+            if ($cells.Count -lt 1) { continue }
+
+            $firstCell = Convert-TableText($cells[0].Groups[1].Value)
+
+            if ($firstCell -match "^COOLPIX(?:\s|$)") {
+                $currentCoolpixCategory = $true
+                $allowBareNumbers = $firstCell -match "(?i)^COOLPIX\s+Other Models$"
+                continue
+            }
+
+            if (-not $currentCoolpixCategory) { continue }
+
+            $rawOccurrences += Add-CameraTokens $firstCell $allowBareNumbers $names
+        }
+    }
+    else {
+        throw "$SourceName has an unsupported matrix kind."
+    }
+
+    if ($Text -notmatch "(?i)COOLPIX") {
+        throw "$SourceName did not contain an expected COOLPIX structural anchor."
     }
 
     if ($names.Count -lt 1) {
-        throw "$SourceName contained no recognizable identities in its COOLPIX section."
+        throw "$SourceName contained no recognizable identities in its COOLPIX matrix tables."
     }
 
     return [PSCustomObject]@{
         Names = $names
-        RawOccurrences = $matches.Count + ([regex]::Matches($coolpixText, "(?i)\bA\s+(?:EN-EL20|UC-E16)\b").Count)
+        RawOccurrences = $rawOccurrences
     }
 }
 
@@ -213,7 +304,7 @@ $nxStudioText = Get-NikonPageText `
     -ExpectedTitle "" `
     -SourceName "Nikon Imaging Japan NX Studio compatibility list"
 $nxStudioExtraction = Get-JapanCoolpixCompatibilityIdentities `
-    -Text $nxStudioText `
+    -Text $nxStudioText.Text `
     -CoolpixStartMarker "COOLPIX" `
     -CoolpixEndMarker "KeyMission" `
     -SourceName "Nikon Imaging Japan NX Studio compatibility list"
@@ -224,7 +315,7 @@ $viewNxText = Get-NikonPageText `
     -ExpectedTitle "" `
     -SourceName "Nikon Imaging Japan FINAL ViewNX-i compatibility list"
 $viewNxExtraction = Get-JapanCoolpixCompatibilityIdentities `
-    -Text $viewNxText `
+    -Text $viewNxText.Text `
     -CoolpixStartMarker "COOLPIX" `
     -CoolpixEndMarker "KeyMission" `
     -SourceName "Nikon Imaging Japan FINAL ViewNX-i compatibility list"
@@ -235,9 +326,9 @@ $usbText = Get-NikonPageText `
     -ExpectedTitle "Which Nikon USB cable do I need for my digital camera?" `
     -SourceName "Nikon Europe USB-cable compatibility matrix"
 $usbExtraction = Get-EuropeCoolpixSupportIdentities `
-    -Text $usbText `
-    -CoolpixStartMarker "COOLPIX A" `
-    -CoolpixEndMarker "Previously viewed answers" `
+    -Text $usbText.Text `
+    -Content $usbText.Content `
+    -MatrixKind "USB" `
     -SourceName "Nikon Europe USB-cable compatibility matrix"
 
 $powerText = Get-NikonPageText `
@@ -246,9 +337,9 @@ $powerText = Get-NikonPageText `
     -ExpectedTitle "COOLPIX and Action Camera Battery, Charger and AC Adapter Compatibility" `
     -SourceName "Nikon Europe battery / charger / AC-adapter compatibility matrix"
 $powerExtraction = Get-EuropeCoolpixSupportIdentities `
-    -Text $powerText `
-    -CoolpixStartMarker "COOLPIX A" `
-    -CoolpixEndMarker "*Optional item" `
+    -Text $powerText.Text `
+    -Content $powerText.Content `
+    -MatrixKind "Power" `
     -SourceName "Nikon Europe battery / charger / AC-adapter compatibility matrix"
 
 $batch2SourceNames = [ordered]@{}
@@ -303,15 +394,6 @@ $batch2ApprovedIdentityEvidence = @{
     )
 }
 
-foreach ($approvedName in $batch2ApprovedIdentityEvidence.Keys) {
-    if (-not $batch2SupportRecords.ContainsKey($approvedName)) {
-        $batch2SupportRecords[$approvedName] = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-    }
-    foreach ($evidenceUrl in $batch2ApprovedIdentityEvidence[$approvedName]) {
-        [void]$batch2SupportRecords[$approvedName].Add($evidenceUrl)
-    }
-}
-
 if ($historyRecords.Count -lt 1) {
     throw "No strict Nikon Product History camera identities were discovered."
 }
@@ -327,6 +409,10 @@ $batch1Names = [System.Collections.Generic.HashSet[string]]::new(
 )
 foreach ($name in $allNames) { [void]$batch1Names.Add($name) }
 
+foreach ($approvedName in $batch2ApprovedIdentityEvidence.Keys) {
+    [void]$allNames.Add($approvedName)
+}
+
 $downloadOnlyCount = @($allNames | Where-Object { $downloadRecords.ContainsKey($_) -and -not $historyRecords.ContainsKey($_) }).Count
 $historyOnlyCount = @($allNames | Where-Object { $historyRecords.ContainsKey($_) -and -not $downloadRecords.ContainsKey($_) }).Count
 $bothCount = @($allNames | Where-Object { $downloadRecords.ContainsKey($_) -and $historyRecords.ContainsKey($_) }).Count
@@ -338,10 +424,6 @@ foreach ($sourceEntry in $batch2SourceNames.Values) {
     foreach ($name in $sourceEntry.Extraction.Names) {
         [void]$batch2Union.Add($name)
     }
-}
-foreach ($approvedName in $batch2ApprovedIdentityEvidence.Keys) {
-    [void]$batch2Union.Add($approvedName)
-    [void]$allNames.Add($approvedName)
 }
 
 $batch2OverlapCount = @($batch2Union | Where-Object { $batch1Names.Contains($_) }).Count
