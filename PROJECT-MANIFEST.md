@@ -16,7 +16,7 @@ Old file paths used before the 2026-11-26 layout change are mapped to their curr
 | `models/p520/` | P520 analysis and checksums. Stock specifications in [specifications.md](models/p520/specifications.md). |
 | `models/s6300/` | S6300 intake and attributed contributor-history records; Research Pass 1, bounded Pass 2A, defensive checkpoint, concise evidence register, and coordinate reference. Static/documentary research is paused pending new evidence; execution-based Research Pass 2, D-31, and issue #29 remain open. |
 | `comparisons/` | Cross-model comparison reports (P500/P520). |
-| `common/` | Shared tool notes and automation, including the authoritative COOLPIX catalog generator; shared checksums (NX Studio); and shared reference-media analysis. |
+| `common/` | Shared tool notes and automation, including the reproducible Download Center and Product History COOLPIX catalog generator; shared checksums (NX Studio); and shared reference-media analysis. |
 | `docs/history/` | Historical records: privacy audit, migration hash manifest, path map. |
 | `docs/standards/` | Shared research standards: [decisions](docs/standards/decisions.md), [capability vocabulary](docs/standards/capability-vocabulary.md), [goals](docs/standards/goals.md), [steps](docs/standards/steps.md), [model registry](docs/standards/model-registry.md), [model intake](docs/standards/model-intake.md), [milestones](docs/standards/milestones.md), [labels](docs/standards/labels.md), and [model research order](docs/standards/model-research-order.md). |
 | `docs/assets/` | Project artwork (owner-created). |
