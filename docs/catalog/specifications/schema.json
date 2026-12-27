@@ -6,8 +6,8 @@
     "official_announcement": "Nikon-published product announcement or press release."
   },
   "evidence_statuses": {
-    "source_reported": "Value transcribed from the cited Nikon source by the submitter; not independently verified by this repository.",
-    "cross_checked": "Submitter asserts the value matches at least one other Nikon source; the importer cannot verify that assertion."
+    "source_reported": "Value recorded from an identified Nikon-controlled source with sufficient provenance; not independently verified by this repository.",
+    "cross_checked": "Submitter compared the value against additional relevant Nikon evidence that supports it; those sources are listed in cross_check_sources. The importer cannot verify the comparison."
   },
   "reserved_evidence_statuses": {
     "owner_approved": "Reserved for explicit project-owner approval. The importer never accepts it; Product/Spec must define how it is granted."
@@ -19,7 +19,7 @@
     "release_date": {"type": "date"},
     "regional_availability": {"type": "text"},
     "effective_megapixels": {"type": "decimal", "units": ["MP"]},
-    "total_pixels": {"type": "decimal", "units": ["MP"]},
+    "total_pixels": {"type": "pixel_count", "units": ["MP", "pixels"]},
     "sensor_type": {"type": "text"},
     "sensor_format": {"type": "text"},
     "sensor_dimensions": {"type": "text"},
