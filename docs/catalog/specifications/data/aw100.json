@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_id": "aw100",
+  "canonical_model": "COOLPIX AW100",
+  "status": "unprocessed",
+  "block_reason": null,
+  "registry_family": "UNKNOWN",
+  "variants": [
+    {
+      "identity": "COOLPIX AW100s",
+      "project_id": "aw100s",
+      "registry_note": "Regional/configuration variant; exact substantive difference remains unresolved"
+    }
+  ],
+  "alternate_historical_identities": [],
+  "research_record": null,
+  "fields": {},
+  "sources": [],
+  "conflicts": [],
+  "notes": []
+}

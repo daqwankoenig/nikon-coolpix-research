@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_id": "s50",
+  "canonical_model": "COOLPIX S50",
+  "status": "unprocessed",
+  "block_reason": null,
+  "registry_family": "UNKNOWN",
+  "variants": [
+    {
+      "identity": "COOLPIX S50c",
+      "project_id": "s50c",
+      "registry_note": "Wireless / COOLPIX CONNECT variant; other documented configuration differences are preserved outside this catalog only"
+    }
+  ],
+  "alternate_historical_identities": [],
+  "research_record": null,
+  "fields": {},
+  "sources": [],
+  "conflicts": [],
+  "notes": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_id": "800",
+  "canonical_model": "COOLPIX 800",
+  "status": "unprocessed",
+  "block_reason": null,
+  "registry_family": "UNKNOWN",
+  "variants": [],
+  "alternate_historical_identities": [
+    {
+      "identity": "COOLPIX E800",
+      "project_id": "e800",
+      "registry_note": "Approved historical identity relationship; no meaning inferred for 'E'"
+    }
+  ],
+  "research_record": null,
+  "fields": {},
+  "sources": [],
+  "conflicts": [],
+  "notes": []
+}

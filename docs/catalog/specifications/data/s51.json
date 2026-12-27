@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_id": "s51",
+  "canonical_model": "COOLPIX S51",
+  "status": "unprocessed",
+  "block_reason": null,
+  "registry_family": "UNKNOWN",
+  "variants": [
+    {
+      "identity": "COOLPIX S51c",
+      "project_id": "s51c",
+      "registry_note": "Wireless / my Picturetown variant"
+    }
+  ],
+  "alternate_historical_identities": [],
+  "research_record": null,
+  "fields": {},
+  "sources": [],
+  "conflicts": [],
+  "notes": []
+}

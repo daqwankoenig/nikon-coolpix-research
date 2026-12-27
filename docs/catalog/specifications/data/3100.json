@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_id": "3100",
+  "canonical_model": "COOLPIX 3100",
+  "status": "unprocessed",
+  "block_reason": null,
+  "registry_family": "UNKNOWN",
+  "variants": [],
+  "alternate_historical_identities": [
+    {
+      "identity": "COOLPIX E3100",
+      "project_id": "e3100",
+      "registry_note": "Approved historical identity relationship; no meaning inferred for 'E'"
+    }
+  ],
+  "research_record": null,
+  "fields": {},
+  "sources": [],
+  "conflicts": [],
+  "notes": []
+}

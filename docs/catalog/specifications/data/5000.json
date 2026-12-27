@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project_id": "5000",
+  "canonical_model": "COOLPIX 5000",
+  "status": "unprocessed",
+  "block_reason": null,
+  "registry_family": "UNKNOWN",
+  "variants": [],
+  "alternate_historical_identities": [
+    {
+      "identity": "COOLPIX E5000",
+      "project_id": "e5000",
+      "registry_note": "Approved historical identity relationship; no meaning inferred for 'E'"
+    }
+  ],
+  "research_record": null,
+  "fields": {},
+  "sources": [],
+  "conflicts": [],
+  "notes": []
+}
