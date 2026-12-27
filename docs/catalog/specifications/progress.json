@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "started_from_commit": "ab2926bac7704d4e684f98ba8ce2e86a638f6442",
+  "note": "Resumable manifest. Batches are documentation order only; they set no research priority. Add retrieval attempts here as they happen.",
+  "batches": [
+    {
+      "id": "B1",
+      "description": "Existing research models (documentation priority 1)",
+      "models": ["p500", "p510", "p520", "s6300"],
+      "status": "blocked",
+      "attempts": [
+        {
+          "date": "2026-12-27",
+          "targets": [
+            "https://imaging.nikon.com/",
+            "https://downloadcenter.nikonimglib.com/",
+            "https://www.nikonusa.com/",
+            "https://nij.nikon.com/",
+            "https://www.nikon.com/"
+          ],
+          "result": "inaccessible: DNS lookup failed for every Nikon host from curl and the agent fetch tool; no page was retrieved"
+        }
+      ]
+    }
+  ],
+  "unprocessed_rule": "Every canonical record not listed in a batch is unprocessed. Next batches follow the order in the task: complete Nikon spec pages, archived pages, multi-source models, then older models."
+}
