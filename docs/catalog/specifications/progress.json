@@ -19,6 +19,16 @@
             "https://www.nikon.com/"
           ],
           "result": "inaccessible: DNS lookup failed for every Nikon host from curl and the agent fetch tool; no page was retrieved"
+        },
+        {
+          "date": "2026-12-27",
+          "targets": [
+            "https://onlinemanual.nikonimglib.com/",
+            "https://www.nikon.co.jp/",
+            "https://web.archive.org/",
+            "https://api.github.com/"
+          ],
+          "result": "retry: Nikon hosts and the Wayback host again unreachable (DNS failure); only api.github.com responded, which holds no Nikon content. A web search returned snippets attributed to nij.nikon.com and Nikon Korea P510 spec pages, but snippets are not sufficient evidence and the underlying pages could not be retrieved, so nothing was recorded from them."
         }
       ]
     }
