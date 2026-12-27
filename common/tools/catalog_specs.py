@@ -587,7 +587,7 @@ def validate_record(rec, maps, schema, keys):
         e("evidence-backed record must contain at least one populated (non-UNKNOWN) fact")
     elif rec["status"] != record_status(rec, keys):
         e(f"status must be {record_status(rec, keys)}")
-    if dump(rec) != dump(finalize(rec, keys)):
+    if not errors and dump(rec) != dump(finalize(rec, keys)):
         e("record is not in canonical order")
     return errors
 
@@ -856,7 +856,8 @@ def cmd_import(path, dry_run=False, report_path=None):
     except (OSError, UnicodeDecodeError, ValueError) as ex:
         report["errors"].append(f"cannot read package: {ex}")
         return finish(1)
-    report["package_sha256"] = hashlib.sha256(json.dumps(pkg, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+    canon_pkg = dict(pkg, evidence=sorted(pkg["evidence"], key=lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False))) if isinstance(pkg, dict) and isinstance(pkg.get("evidence"), list) else pkg
+    report["package_sha256"] = hashlib.sha256(json.dumps(canon_pkg, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
     items, errs = validate_package(pkg, maps, schema)
     if errs:
         report["errors"] = errs
