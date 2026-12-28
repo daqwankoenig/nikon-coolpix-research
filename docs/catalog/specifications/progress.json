@@ -1,0 +1,51 @@
+{
+  "batches": [
+    {
+      "attempts": [
+        {
+          "date": "2026-12-27",
+          "result": "inaccessible: DNS lookup failed for every Nikon host from curl and the agent fetch tool; no page was retrieved",
+          "targets": [
+            "https://imaging.nikon.com/",
+            "https://downloadcenter.nikonimglib.com/",
+            "https://www.nikonusa.com/",
+            "https://nij.nikon.com/",
+            "https://www.nikon.com/"
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "result": "retry: Nikon hosts and the Wayback host again unreachable (DNS failure); only api.github.com responded, which holds no Nikon content. A web search returned snippets attributed to nij.nikon.com and Nikon Korea P510 spec pages, but snippets are not sufficient evidence and the underlying pages could not be retrieved, so nothing was recorded from them.",
+          "targets": [
+            "https://onlinemanual.nikonimglib.com/",
+            "https://www.nikon.co.jp/",
+            "https://web.archive.org/",
+            "https://api.github.com/"
+          ]
+        }
+      ],
+      "description": "Existing research models (documentation priority 1)",
+      "id": "B1",
+      "models": [
+        "p500",
+        "p510",
+        "p520",
+        "s6300"
+      ],
+      "status": "blocked"
+    }
+  ],
+  "imports": [],
+  "manifest_version": 2,
+  "note": "Resumable manifest. Batches are documentation order only; they set no research priority. Add retrieval attempts here as they happen.",
+  "records": {},
+  "started_from_commit": "ab2926bac7704d4e684f98ba8ce2e86a638f6442",
+  "summary": {
+    "canonical_models": 218,
+    "complete": 0,
+    "no_evidence_imported": 218,
+    "partial": 0,
+    "with_evidence_records": 0
+  },
+  "unprocessed_rule": "Every canonical record not listed in a batch is unprocessed. Next batches follow the order in the task: complete Nikon spec pages, archived pages, multi-source models, then older models."
+}

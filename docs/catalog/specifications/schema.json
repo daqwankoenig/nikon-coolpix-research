@@ -1,0 +1,426 @@
+{
+  "schema_version": 3,
+  "source_types": {
+    "official_spec": "Nikon-published specification page or table.",
+    "official_manual": "Nikon-published user manual or reference manual.",
+    "official_announcement": "Nikon-published product announcement or press release."
+  },
+  "evidence_statuses": {
+    "source_reported": "Value recorded from an identified Nikon-controlled source with sufficient provenance; not independently verified by this repository.",
+    "cross_checked": "Submitter compared the value against additional relevant Nikon evidence that supports it; those sources are listed in cross_check_sources. The importer cannot verify the comparison."
+  },
+  "reserved_evidence_statuses": {
+    "owner_approved": "Reserved for explicit project-owner approval. The importer never accepts it; Product/Spec must define how it is granted."
+  },
+  "field_types": {
+    "official_product_name": {"type": "text"},
+    "product_family": {"type": "text"},
+    "announcement_date": {"type": "date"},
+    "release_date": {"type": "date"},
+    "regional_availability": {"type": "text"},
+    "effective_megapixels": {"type": "decimal", "units": ["MP"]},
+    "total_pixels": {"type": "pixel_count", "units": ["MP", "pixels"]},
+    "sensor_type": {"type": "text"},
+    "sensor_format": {"type": "text"},
+    "sensor_dimensions": {"type": "text"},
+    "max_still_resolution": {"type": "text"},
+    "optical_zoom_ratio": {"type": "decimal", "units": ["x"]},
+    "focal_length_actual": {"type": "range", "units": ["mm"]},
+    "focal_length_35mm_equivalent": {"type": "range", "units": ["mm"]},
+    "max_aperture_range": {"type": "text"},
+    "lens_construction": {"type": "text"},
+    "optical_stabilization": {"type": "text"},
+    "min_focus_distance": {"type": "text"},
+    "macro_focus_distance": {"type": "text"},
+    "still_image_formats": {"type": "text"},
+    "jpeg_support": {"type": "support"},
+    "raw_nrw_official_support": {"type": "support"},
+    "iso_range": {"type": "text"},
+    "shutter_speed_range": {"type": "text"},
+    "exposure_modes": {"type": "text"},
+    "autofocus_modes": {"type": "text"},
+    "focus_area_options": {"type": "text"},
+    "continuous_shooting": {"type": "text"},
+    "flash_specifications": {"type": "text"},
+    "video_formats": {"type": "text"},
+    "max_video_resolution": {"type": "text"},
+    "video_frame_rates": {"type": "text"},
+    "video_codec": {"type": "text"},
+    "video_interfaces": {"type": "text"},
+    "lcd_size": {"type": "text"},
+    "display_resolution": {"type": "text"},
+    "display_type": {"type": "text"},
+    "display_articulation": {"type": "support"},
+    "viewfinder_type": {"type": "text"},
+    "viewfinder_resolution": {"type": "text"},
+    "internal_storage": {"type": "text"},
+    "sd_compatibility": {"type": "support"},
+    "sdhc_compatibility": {"type": "support"},
+    "sdxc_compatibility": {"type": "support"},
+    "other_storage": {"type": "text"},
+    "usb_interface": {"type": "text"},
+    "hdmi_interface": {"type": "text"},
+    "video_output": {"type": "text"},
+    "wifi": {"type": "support"},
+    "bluetooth": {"type": "support"},
+    "gps": {"type": "support"},
+    "other_connectivity": {"type": "text"},
+    "battery_model": {"type": "text"},
+    "battery_type": {"type": "text"},
+    "battery_life_rating": {"type": "text"},
+    "charging_method": {"type": "text"},
+    "ac_adapter_support": {"type": "support"},
+    "width": {"type": "decimal", "units": ["mm"]},
+    "height": {"type": "decimal", "units": ["mm"]},
+    "depth": {"type": "decimal", "units": ["mm"]},
+    "weight_body": {"type": "decimal", "units": ["g"]},
+    "weight_operational": {"type": "decimal", "units": ["g"]},
+    "environmental_protection": {"type": "text"},
+    "operating_temperature": {"type": "text"},
+    "official_firmware_version": {"type": "text"},
+    "firmware_download_page": {"type": "url"},
+    "public_updater_available": {"type": "support"},
+    "release_notes_reference": {"type": "text"}
+  },
+  "note": "Field keys are stable. Absent or UNKNOWN means Nikon evidence has not established a value; it never means the feature is absent. Keep distinct: effective vs total pixels, actual vs 35mm-equivalent focal length, optical vs digital zoom, still vs video resolution, body vs operational weight, announcement vs release date, official RAW support vs hypothetical unlocking, HDMI output vs clean HDMI output, manual focus vs focus peaking.",
+  "groups": [
+    {
+      "id": "identity",
+      "title": "Camera identity",
+      "fields": [
+        {
+          "key": "official_product_name",
+          "label": "Official Nikon product name"
+        },
+        {
+          "key": "product_family",
+          "label": "Product family or series"
+        },
+        {
+          "key": "announcement_date",
+          "label": "Announcement date"
+        },
+        {
+          "key": "release_date",
+          "label": "Release date"
+        },
+        {
+          "key": "regional_availability",
+          "label": "Regional availability"
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "title": "Image sensor",
+      "fields": [
+        {
+          "key": "effective_megapixels",
+          "label": "Effective megapixels"
+        },
+        {
+          "key": "total_pixels",
+          "label": "Total pixel count"
+        },
+        {
+          "key": "sensor_type",
+          "label": "Sensor type"
+        },
+        {
+          "key": "sensor_format",
+          "label": "Sensor format"
+        },
+        {
+          "key": "sensor_dimensions",
+          "label": "Sensor dimensions"
+        },
+        {
+          "key": "max_still_resolution",
+          "label": "Maximum still-image resolution"
+        }
+      ]
+    },
+    {
+      "id": "lens",
+      "title": "Lens",
+      "fields": [
+        {
+          "key": "optical_zoom_ratio",
+          "label": "Optical zoom ratio"
+        },
+        {
+          "key": "focal_length_actual",
+          "label": "Actual focal-length range"
+        },
+        {
+          "key": "focal_length_35mm_equivalent",
+          "label": "35mm-equivalent focal-length range"
+        },
+        {
+          "key": "max_aperture_range",
+          "label": "Maximum aperture range"
+        },
+        {
+          "key": "lens_construction",
+          "label": "Lens construction"
+        },
+        {
+          "key": "optical_stabilization",
+          "label": "Optical stabilization type"
+        },
+        {
+          "key": "min_focus_distance",
+          "label": "Minimum focusing distance"
+        },
+        {
+          "key": "macro_focus_distance",
+          "label": "Macro focusing distance"
+        }
+      ]
+    },
+    {
+      "id": "photography",
+      "title": "Photography",
+      "fields": [
+        {
+          "key": "still_image_formats",
+          "label": "Still-image formats"
+        },
+        {
+          "key": "jpeg_support",
+          "label": "JPEG support"
+        },
+        {
+          "key": "raw_nrw_official_support",
+          "label": "Manufacturer-supported RAW/NRW"
+        },
+        {
+          "key": "iso_range",
+          "label": "ISO sensitivity range"
+        },
+        {
+          "key": "shutter_speed_range",
+          "label": "Shutter-speed range"
+        },
+        {
+          "key": "exposure_modes",
+          "label": "Exposure modes"
+        },
+        {
+          "key": "autofocus_modes",
+          "label": "Autofocus modes"
+        },
+        {
+          "key": "focus_area_options",
+          "label": "Focus-area options"
+        },
+        {
+          "key": "continuous_shooting",
+          "label": "Continuous-shooting capabilities"
+        },
+        {
+          "key": "flash_specifications",
+          "label": "Flash specifications"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "title": "Video",
+      "fields": [
+        {
+          "key": "video_formats",
+          "label": "Supported video formats"
+        },
+        {
+          "key": "max_video_resolution",
+          "label": "Maximum video resolution"
+        },
+        {
+          "key": "video_frame_rates",
+          "label": "Frame rates"
+        },
+        {
+          "key": "video_codec",
+          "label": "Recording format or codec"
+        },
+        {
+          "key": "video_interfaces",
+          "label": "Video-related interfaces"
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "title": "Display and viewfinder",
+      "fields": [
+        {
+          "key": "lcd_size",
+          "label": "LCD size"
+        },
+        {
+          "key": "display_resolution",
+          "label": "Display resolution"
+        },
+        {
+          "key": "display_type",
+          "label": "Display type"
+        },
+        {
+          "key": "display_articulation",
+          "label": "Articulating or tilting display"
+        },
+        {
+          "key": "viewfinder_type",
+          "label": "Electronic or optical viewfinder"
+        },
+        {
+          "key": "viewfinder_resolution",
+          "label": "Viewfinder resolution"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage",
+      "fields": [
+        {
+          "key": "internal_storage",
+          "label": "Internal storage"
+        },
+        {
+          "key": "sd_compatibility",
+          "label": "SD compatibility"
+        },
+        {
+          "key": "sdhc_compatibility",
+          "label": "SDHC compatibility"
+        },
+        {
+          "key": "sdxc_compatibility",
+          "label": "SDXC compatibility"
+        },
+        {
+          "key": "other_storage",
+          "label": "Other supported storage formats"
+        }
+      ]
+    },
+    {
+      "id": "connectivity",
+      "title": "Connectivity",
+      "fields": [
+        {
+          "key": "usb_interface",
+          "label": "USB interface"
+        },
+        {
+          "key": "hdmi_interface",
+          "label": "HDMI interface"
+        },
+        {
+          "key": "video_output",
+          "label": "Video output"
+        },
+        {
+          "key": "wifi",
+          "label": "Wi-Fi"
+        },
+        {
+          "key": "bluetooth",
+          "label": "Bluetooth"
+        },
+        {
+          "key": "gps",
+          "label": "GPS"
+        },
+        {
+          "key": "other_connectivity",
+          "label": "Other documented connectivity"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power",
+      "fields": [
+        {
+          "key": "battery_model",
+          "label": "Battery model"
+        },
+        {
+          "key": "battery_type",
+          "label": "Battery type"
+        },
+        {
+          "key": "battery_life_rating",
+          "label": "Official battery-life rating"
+        },
+        {
+          "key": "charging_method",
+          "label": "Charging method"
+        },
+        {
+          "key": "ac_adapter_support",
+          "label": "AC-adapter support"
+        }
+      ]
+    },
+    {
+      "id": "physical",
+      "title": "Physical",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Width"
+        },
+        {
+          "key": "height",
+          "label": "Height"
+        },
+        {
+          "key": "depth",
+          "label": "Depth"
+        },
+        {
+          "key": "weight_body",
+          "label": "Weight (body only, as documented)"
+        },
+        {
+          "key": "weight_operational",
+          "label": "Weight (operational, as documented)"
+        },
+        {
+          "key": "environmental_protection",
+          "label": "Environmental protection ratings"
+        },
+        {
+          "key": "operating_temperature",
+          "label": "Operating temperature range"
+        }
+      ]
+    },
+    {
+      "id": "firmware",
+      "title": "Firmware metadata (documentation only)",
+      "fields": [
+        {
+          "key": "official_firmware_version",
+          "label": "Official Nikon firmware version"
+        },
+        {
+          "key": "firmware_download_page",
+          "label": "Official firmware download page"
+        },
+        {
+          "key": "public_updater_available",
+          "label": "Public updater availability"
+        },
+        {
+          "key": "release_notes_reference",
+          "label": "Official release-notes reference"
+        }
+      ]
+    }
+  ]
+}
