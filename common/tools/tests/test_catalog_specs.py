@@ -93,6 +93,64 @@ class PackageValidation(Base):
             errors
         )
 
+    def test_cross_check_rejects_primary_url_with_different_metadata(self):
+        primary = source()
+        supporting = source(
+            title="Different synthetic title",
+            locator="Table 2"
+        )
+        evidence = item(
+            source=primary,
+            evidence_status="cross_checked",
+            cross_check_sources=[supporting]
+        )
+        self.assertNotEqual(cs.source_id(primary), cs.source_id(supporting))
+
+        _, errors = cs.validate_package(
+            package(evidence),
+            self.maps,
+            self.schema
+        )
+
+        self.assertTrue(
+            any("same URL as the primary source" in error for error in errors),
+            errors
+        )
+
+    def test_cross_check_rejects_duplicate_supporting_urls(self):
+        first_supporting = source(
+            url="https://www.nikon.com/synthetic-test/supporting",
+            title="First synthetic supporting source",
+            locator="Table 2"
+        )
+        second_supporting = source(
+            url="https://www.nikon.com/synthetic-test/supporting",
+            title="Second synthetic supporting source",
+            locator="Table 3"
+        )
+        evidence = item(
+            source=source(
+                url="https://www.nikon.com/synthetic-test/primary"
+            ),
+            evidence_status="cross_checked",
+            cross_check_sources=[first_supporting, second_supporting]
+        )
+        self.assertNotEqual(
+            cs.source_id(first_supporting),
+            cs.source_id(second_supporting)
+        )
+
+        _, errors = cs.validate_package(
+            package(evidence),
+            self.maps,
+            self.schema
+        )
+
+        self.assertTrue(
+            any("duplicate cross-check source" in error for error in errors),
+            errors
+        )
+
     def test_valid_package(self):
         items, errs = cs.validate_package(package(), self.maps, self.schema)
         self.assertEqual(errs, [])
@@ -321,6 +379,25 @@ class ImportBehavior(Base):
         )
 
         self.assertIn("cross-checked against:", page)
+
+    def test_validate_record_reports_malformed_cross_check_sources(self):
+        code, report = self.run_import(package())
+        self.assertEqual((code, report["result"]), (0, "imported"))
+
+        record = self.record()
+        record["facts"][0]["attributions"][0]["cross_check_sources"] = [
+            "synthetic-source-id",
+            7
+        ]
+
+        errors = cs.validate_record(
+            record, self.maps, self.schema, self.keys
+        )
+
+        self.assertTrue(
+            any("cross-check source must be a string" in error for error in errors),
+            errors
+        )
 
     def test_same_primary_source_preserves_new_cross_check(self):
         self.run_import(package(item()))

@@ -350,6 +350,18 @@ def source_id(s):
     return "src-" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
 
 
+def source_url_identity(url):
+    if url_problem(url):
+        return None
+    parsed = urlparse(url)
+    return (
+        parsed.scheme.lower(),
+        (parsed.hostname or "").lower(),
+        parsed.path or "/",
+        parsed.query,
+    )
+
+
 def fact_key(f):
     return (f["product_identity"], f["field"], f["region"], f["variant"], f.get("measurement_conditions", UNSPECIFIED))
 
@@ -453,17 +465,20 @@ def validate_package(pkg, maps, schema, today=None):
                     e(f"cross_check_sources[{j}]: {problem}")
 
                 if normalized is not None:
-                    sid = normalized["id"]
+                    url_identity = source_url_identity(normalized["url"])
 
-                    if src is not None and sid == src["id"]:
+                    if (
+                        src is not None
+                        and url_identity == source_url_identity(src["url"])
+                    ):
                         ok = False
-                        e("cross-check source duplicates primary source")
+                        e("cross-check source has the same URL as the primary source")
 
-                    if sid in seen_cross:
+                    if url_identity in seen_cross:
                         ok = False
                         e("duplicate cross-check source")
 
-                    seen_cross.add(sid)
+                    seen_cross.add(url_identity)
                     cross_sources.append(normalized)
 
         if status == "cross_checked" and not cross_sources:
@@ -676,7 +691,10 @@ def validate_record(rec, maps, schema, keys):
             attribution_key = (
                 a["source"],
                 a["evidence_status"],
-                tuple(sorted(a.get("cross_check_sources", [])))
+                tuple(sorted(
+                    sid for sid in a.get("cross_check_sources", [])
+                    if isinstance(sid, str)
+                ))
                 if isinstance(a.get("cross_check_sources", []), list)
                 else ()
             )
@@ -705,9 +723,20 @@ def validate_record(rec, maps, schema, keys):
                     e(f"{f['field']}: duplicate cross-check references")
 
                 for sid in supporting:
-                    if not isinstance(sid, str) or sid not in sources:
+                    if not isinstance(sid, str):
+                        e(f"{f['field']}: cross-check source must be a string")
+                    elif sid not in sources:
                         e(f"{f['field']}: unknown cross-check source {sid}")
-                    elif sid == a["source"]:
+                    elif (
+                        sid == a["source"]
+                        or (
+                            a["source"] in sources
+                            and source_url_identity(sources[sid]["url"])
+                            is not None
+                            and source_url_identity(sources[sid]["url"])
+                            == source_url_identity(sources[a["source"]]["url"])
+                        )
+                    ):
                         e(f"{f['field']}: cross-check duplicates primary source")
                     else:
                         used.add(sid)
