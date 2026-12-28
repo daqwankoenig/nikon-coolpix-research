@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "source_types": {
     "official_spec": "Nikon-published specification page or table.",
     "official_manual": "Nikon-published user manual or reference manual.",

@@ -39,20 +39,24 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 NIKON_DOMAINS = (
-    "nikon.com", "nikon.co.jp", "nikonusa.com", "nikonimglib.com", "nikonimgsupport.com", "nikon-image.com",
+    "nikon.com",
+    "nikon.co.jp",
+    "nikonusa.com",
+    "nikonimglib.com",
+    "nikonimgsupport.com",
 )
 PROTECTED = ("models/p500/", "models/p510/", "models/p520/", "models/s6300/")
 FORBIDDEN_SUFFIXES = (".pdf", ".zip", ".exe", ".dmg", ".bin", ".jpg", ".jpeg", ".png", ".html", ".htm", ".mht")
 ALLOWED_ASSET = "docs/assets/nikon-coolpix-reverse-engineering.jpg"
 UNKNOWN = "UNKNOWN"
 UNSPECIFIED = "UNSPECIFIED"
-RECORD_SCHEMA_VERSION = 2
+RECORD_SCHEMA_VERSION = 3
 BATCH_STATUSES = ("not_started", "in_progress", "blocked", "done")
 DEC_RE = re.compile(r"(0|[1-9]\d*)(\.\d+)?")
 DATE_RE = re.compile(r"\d{4}-\d\d-\d\d")
 REGION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ,.()/&'+-]{0,79}")
 PACKAGE_ID_RE = re.compile(r"[A-Za-z0-9._-]{1,64}")
-ITEM_KEYS = {"canonical_model", "product_identity", "field", "value", "unit", "region", "variant", "source", "evidence_status", "note"}
+ITEM_KEYS = {"measurement_conditions", "cross_check_sources", "canonical_model", "product_identity", "field", "value", "unit", "region", "variant", "source", "evidence_status", "note"}
 SOURCE_KEYS = {"url", "title", "source_type", "date_verified", "locator"}
 PACKAGE_KEYS = {"package_version", "package_id", "evidence"}
 
@@ -158,10 +162,10 @@ def schema_problems(s, keys):
         errs.append(f"schema field_types keys differ from groups: {sorted(set(types) ^ set(keys))}")
     for k, spec in types.items():
         t = spec.get("type")
-        if t not in ("text", "decimal", "range", "date", "support", "url"):
+        if t not in ("text", "decimal", "range", "pixel_count", "date", "support", "url"):
             errs.append(f"schema field {k} has unknown type {t!r}")
-        if (t in ("decimal", "range")) != bool(spec.get("units")):
-            errs.append(f"schema field {k}: units required exactly for decimal/range types")
+        if (t in ("decimal", "range", "pixel_count")) != bool(spec.get("units")):
+            errs.append(f"schema field {k}: units required exactly for decimal/range/pixel_count types")
     if sorted(s.get("source_types", {})) != ["official_announcement", "official_manual", "official_spec"]:
         errs.append("schema source_types must be exactly official_spec, official_manual, official_announcement")
     if set(s.get("evidence_statuses", {})) & set(s.get("reserved_evidence_statuses", {})):
@@ -240,6 +244,19 @@ def normalize_value(spec, value, unit, note):
             raise ValueError("explicit UNKNOWN requires an explanatory note")
         return UNKNOWN, None
     t = spec["type"]
+    if t == "pixel_count":
+        if unit not in spec["units"]:
+            raise ValueError(f"unit {unit!r} not allowed; expected one of {spec['units']}")
+        if unit == "MP":
+            return norm_decimal(value), unit
+        if unit == "pixels":
+            if isinstance(value, bool) or not (isinstance(value, int) or (isinstance(value, str) and value.isascii() and value.isdecimal())):
+                raise ValueError("exact pixel count must be a positive integer")
+            pixels = int(value)
+            if pixels <= 0:
+                raise ValueError("exact pixel count must be greater than zero")
+            return str(pixels), unit
+        raise ValueError("pixel_count unit must be 'MP' or 'pixels'")
     if t in ("decimal", "range"):
         if unit not in spec["units"]:
             raise ValueError(f"unit {unit!r} not allowed; expected one of {spec['units']}")
@@ -334,7 +351,7 @@ def source_id(s):
 
 
 def fact_key(f):
-    return (f["product_identity"], f["field"], f["region"], f["variant"])
+    return (f["product_identity"], f["field"], f["region"], f["variant"], f.get("measurement_conditions", UNSPECIFIED))
 
 
 # --------------------------------------------------------- package parsing
@@ -359,7 +376,7 @@ def validate_package(pkg, maps, schema, today=None):
         if not isinstance(it, dict):
             e("must be an object")
             continue
-        missing = (ITEM_KEYS - {"note"}) - set(it)
+        missing = (ITEM_KEYS - {"note", "cross_check_sources", "measurement_conditions"}) - set(it)
         extra = set(it) - ITEM_KEYS
         if missing or extra:
             e(f"missing keys {sorted(missing)}; unsupported keys {sorted(extra)}")
@@ -398,6 +415,14 @@ def validate_package(pkg, maps, schema, today=None):
         elif status not in schema["evidence_statuses"]:
             ok = False
             e(f"evidence_status must be one of {sorted(schema['evidence_statuses'])}")
+        conditions = it.get("measurement_conditions", UNSPECIFIED)
+        if conditions != UNSPECIFIED:
+            try:
+                if clean_text(conditions, "measurement_conditions", 500) != conditions:
+                    raise ValueError("measurement_conditions must not have surrounding whitespace")
+            except ValueError as ex:
+                ok = False
+                e(str(ex))
         note = it.get("note")
         if note is not None:
             try:
@@ -409,6 +434,46 @@ def validate_package(pkg, maps, schema, today=None):
         for m in serrs:
             ok = False
             e(m)
+        cross_sources = []
+        raw_cross = it.get("cross_check_sources", [])
+
+        if not isinstance(raw_cross, list):
+            ok = False
+            e("cross_check_sources must be a list")
+        else:
+            seen_cross = set()
+
+            for j, candidate in enumerate(raw_cross):
+                normalized, problems = normalize_source(
+                    candidate, schema, today
+                )
+
+                for problem in problems:
+                    ok = False
+                    e(f"cross_check_sources[{j}]: {problem}")
+
+                if normalized is not None:
+                    sid = normalized["id"]
+
+                    if src is not None and sid == src["id"]:
+                        ok = False
+                        e("cross-check source duplicates primary source")
+
+                    if sid in seen_cross:
+                        ok = False
+                        e("duplicate cross-check source")
+
+                    seen_cross.add(sid)
+                    cross_sources.append(normalized)
+
+        if status == "cross_checked" and not cross_sources:
+            ok = False
+            e("cross_checked requires supporting Nikon sources")
+
+        if status == "source_reported" and cross_sources:
+            ok = False
+            e("source_reported must not claim cross-check sources")
+
         value = unit = None
         if ok:
             try:
@@ -419,7 +484,9 @@ def validate_package(pkg, maps, schema, today=None):
         if ok:
             items.append({"canonical_model": cm, "product_identity": pi, "field": field, "region": it["region"],
                           "variant": it["variant"], "value": value, "unit": unit, "note": note,
-                          "evidence_status": status, "source": src})
+                          "measurement_conditions": conditions,
+                          "evidence_status": status, "source": src,
+                          "cross_check_sources": cross_sources})
     return (items if not errs else []), errs
 
 
@@ -443,32 +510,44 @@ def merge_model(rec, items):
     sources = {s["id"]: s for s in rec["sources"]}
     rep = {"added": 0, "duplicates": 0, "corroborations": 0, "unknown_ignored": 0, "unknown_superseded": 0, "conflicts": []}
     index = {fact_key(f): f for f in rec["facts"]}
-    for it in sorted(items, key=lambda x: (x["field"], x["product_identity"], x["region"], x["variant"],
+    for it in sorted(items, key=lambda x: (x["field"], x["product_identity"], x["region"], x["variant"], x["measurement_conditions"],
                                            json.dumps(x["value"], sort_keys=True), x["source"]["id"], x["evidence_status"])):
         k = fact_key(it)
         ex = index.get(k)
         incoming_unknown = it["value"] == UNKNOWN
         attribution = {"evidence_status": it["evidence_status"], "source": it["source"]["id"]}
+        if it["evidence_status"] == "cross_checked":
+            attribution["cross_check_sources"] = sorted(
+                s["id"] for s in it["cross_check_sources"]
+            )
+
         new_fact = {"attributions": [attribution], "field": it["field"], "note": it["note"], "product_identity": it["product_identity"],
-                    "region": it["region"], "unit": it["unit"], "value": it["value"], "variant": it["variant"]}
+                    "region": it["region"], "unit": it["unit"], "value": it["value"], "variant": it["variant"],
+                    "measurement_conditions": it["measurement_conditions"]}
         if ex is None:
             sources[it["source"]["id"]] = it["source"]
+            for supporting in it["cross_check_sources"]:
+                sources[supporting["id"]] = supporting
             rec["facts"].append(new_fact)
             index[k] = new_fact
             rep["added"] += 1
             continue
         ex_unknown = ex["value"] == UNKNOWN
         if ex_unknown == incoming_unknown and (incoming_unknown or same_value(ex, it)):
-            if any(a["source"] == it["source"]["id"] for a in ex["attributions"]):
+            if any(a == attribution for a in ex["attributions"]):
                 rep["duplicates"] += 1
             else:
                 sources[it["source"]["id"]] = it["source"]
+                for supporting in it["cross_check_sources"]:
+                    sources[supporting["id"]] = supporting
                 ex["attributions"].append(attribution)
                 rep["corroborations"] += 1
         elif incoming_unknown:
             rep["unknown_ignored"] += 1
         elif ex_unknown:
             sources[it["source"]["id"]] = it["source"]
+            for supporting in it["cross_check_sources"]:
+                sources[supporting["id"]] = supporting
             ex.clear()
             ex.update(new_fact)
             rep["unknown_superseded"] += 1
@@ -476,13 +555,19 @@ def merge_model(rec, items):
             rep["conflicts"].append({
                 "canonical_model": it["canonical_model"], "product_identity": it["product_identity"], "field": it["field"],
                 "region": it["region"], "variant": it["variant"],
+                "measurement_conditions": it["measurement_conditions"],
                 "existing": {"note": ex["note"], "unit": ex["unit"], "value": ex["value"],
                              "sources": [src_ref(sources[a["source"]], a["evidence_status"]) for a in ex["attributions"]]},
                 "incoming": {"note": it["note"], "unit": it["unit"], "value": it["value"], "sources": [src_ref(it["source"], it["evidence_status"])]},
             })
     if rep["conflicts"]:
         return None, rep
-    used = {a["source"] for f in rec["facts"] for a in f["attributions"]}
+    used = {
+        sid
+        for f in rec["facts"]
+        for a in f["attributions"]
+        for sid in [a["source"]] + a.get("cross_check_sources", [])
+    }
     rec["sources"] = [s for sid, s in sources.items() if sid in used]
     return rec, rep
 
@@ -491,8 +576,11 @@ def canonicalize(rec, keys):
     rec = copy.deepcopy(rec)
     order = {k: i for i, k in enumerate(keys)}
     for f in rec["facts"]:
+        for attribution in f["attributions"]:
+            if "cross_check_sources" in attribution:
+                attribution["cross_check_sources"].sort()
         f["attributions"].sort(key=lambda a: a["source"])
-    rec["facts"].sort(key=lambda f: (order.get(f["field"], 10**6), f["product_identity"], f["region"], f["variant"]))
+    rec["facts"].sort(key=lambda f: (order.get(f["field"], 10**6), f["product_identity"], f["region"], f["variant"], f["measurement_conditions"]))
     rec["sources"].sort(key=lambda s: (s["url"], s["source_type"], s["date_verified"], s["locator"], s["title"]))
     return rec
 
@@ -543,7 +631,7 @@ def validate_record(rec, maps, schema, keys):
             e(f"duplicate source id {s.get('id')}")
         sources[s.get("id")] = s
     seen, used = set(), set()
-    fact_keys = {"attributions", "field", "note", "product_identity", "region", "unit", "value", "variant"}
+    fact_keys = {"attributions", "field", "note", "product_identity", "region", "unit", "value", "variant", "measurement_conditions"}
     for f in rec["facts"]:
         if not isinstance(f, dict) or set(f) != fact_keys:
             e("fact entry has wrong keys")
@@ -562,6 +650,13 @@ def validate_record(rec, maps, schema, keys):
                 e(f"{f['field']}: value/unit not in canonical form")
         except ValueError as ex:
             e(f"{f['field']}: {ex}")
+        conditions = f["measurement_conditions"]
+        if conditions != UNSPECIFIED:
+            try:
+                if clean_text(conditions, "measurement_conditions", 500) != conditions:
+                    e(f"{f['field']}: measurement conditions not canonical")
+            except ValueError as ex:
+                e(f"{f['field']}: {ex}")
         k = fact_key(f)
         if k in seen:
             e(f"duplicate fact for {k}")
@@ -570,17 +665,52 @@ def validate_record(rec, maps, schema, keys):
             e(f"{f['field']}: fact has no source attribution")
         sids = set()
         for a in f["attributions"]:
-            if not isinstance(a, dict) or set(a) != {"evidence_status", "source"}:
+            if not isinstance(a, dict) or not (
+                {"evidence_status", "source"} <= set(a)
+                and set(a) <= {"evidence_status", "source", "cross_check_sources"}
+            ):
                 e(f"{f['field']}: bad attribution")
                 continue
             if a["source"] not in sources:
                 e(f"{f['field']}: unknown source {a['source']}")
-            if a["source"] in sids:
-                e(f"{f['field']}: repeated attribution {a['source']}")
-            sids.add(a["source"])
+            attribution_key = (
+                a["source"],
+                a["evidence_status"],
+                tuple(sorted(a.get("cross_check_sources", [])))
+                if isinstance(a.get("cross_check_sources", []), list)
+                else ()
+            )
+
+            if attribution_key in sids:
+                e(f"{f['field']}: repeated identical attribution {a['source']}")
+
+            sids.add(attribution_key)
             used.add(a["source"])
             if a["evidence_status"] not in schema["evidence_statuses"]:
                 e(f"{f['field']}: invalid evidence_status {a['evidence_status']!r}")
+
+            supporting = a.get("cross_check_sources", [])
+
+            if a["evidence_status"] == "cross_checked":
+                if not isinstance(supporting, list) or not supporting:
+                    e(f"{f['field']}: cross_checked requires supporting sources")
+
+            if a["evidence_status"] == "source_reported" and supporting:
+                e(f"{f['field']}: source_reported has cross-check sources")
+
+            if isinstance(supporting, list):
+                if len(supporting) != len(set(
+                    x for x in supporting if isinstance(x, str)
+                )):
+                    e(f"{f['field']}: duplicate cross-check references")
+
+                for sid in supporting:
+                    if not isinstance(sid, str) or sid not in sources:
+                        e(f"{f['field']}: unknown cross-check source {sid}")
+                    elif sid == a["source"]:
+                        e(f"{f['field']}: cross-check duplicates primary source")
+                    else:
+                        used.add(sid)
     for sid in sorted(set(sources) - used):
         e(f"source {sid} is not referenced by any fact")
     if not populated_fields(rec):
@@ -639,11 +769,19 @@ def render_record(rec, schema):
         rows = [(f, x) for f in g["fields"] for x in rec["facts"] if x["field"] == f["key"]]
         if not rows:
             continue
-        L += ["", f"## {g['title']}", "", "| Field | Value | Unit | Product identity | Region | Variant | Evidence status | Sources | Note |", "|---|---|---|---|---|---|---|---|---|"]
+        L += ["", f"## {g['title']}", "", "| Field | Value | Unit | Product identity | Region | Variant | Measurement conditions | Evidence status | Sources | Note |", "|---|---|---|---|---|---|---|---|---|---|"]
         for f, x in rows:
-            L.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            L.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
                 esc(f["label"]), render_value(x), x["unit"] or "", esc(x["product_identity"]), esc(x["region"]), esc(x["variant"]),
-                ", ".join(sorted({a["evidence_status"] for a in x["attributions"]})), ", ".join(a["source"] for a in x["attributions"]), esc(x["note"] or "")))
+                esc(x["measurement_conditions"]),
+                ", ".join(sorted({a["evidence_status"] for a in x["attributions"]})), ", ".join(
+                    a["source"] + (
+                        " (cross-checked against: " +
+                        ", ".join(a["cross_check_sources"]) + ")"
+                        if a.get("cross_check_sources") else ""
+                    )
+                    for a in x["attributions"]
+                ), esc(x["note"] or "")))
     L += ["", "## Sources", "", "| ID | Type | Title | URL | Verified | Locator |", "|---|---|---|---|---|---|"]
     for s in rec["sources"]:
         L.append(f"| {s['id']} | {s['source_type']} | {esc(s['title'])} | <{s['url']}> | {s['date_verified']} | {esc(s['locator'])} |")
@@ -833,6 +971,7 @@ def cmd_template(model):
     pkg = {"package_version": 1, "package_id": f"template-{maps.canon[ident]['Project identifier']}", "evidence": [
         {"canonical_model": ident, "product_identity": ident, "field": k, "value": None,
          "unit": (schema["field_types"][k].get("units") or [None])[0], "region": UNSPECIFIED, "variant": UNSPECIFIED,
+         "measurement_conditions": UNSPECIFIED,
          "source": {"url": None, "title": None, "source_type": None, "date_verified": None, "locator": None},
          "evidence_status": None, "note": None} for k in keys]}
     sys.stdout.write(dump(pkg))

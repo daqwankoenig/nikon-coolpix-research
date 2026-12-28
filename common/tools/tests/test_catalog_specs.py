@@ -77,6 +77,22 @@ class Base(unittest.TestCase):
 
 
 class PackageValidation(Base):
+    def test_cross_checked_requires_supporting_source(self):
+        evidence = item(evidence_status="cross_checked")
+        _, errors = cs.validate_package(
+            package(evidence),
+            self.maps,
+            self.schema
+        )
+
+        self.assertTrue(
+            any(
+                "cross_checked requires supporting Nikon sources" in error
+                for error in errors
+            ),
+            errors
+        )
+
     def test_valid_package(self):
         items, errs = cs.validate_package(package(), self.maps, self.schema)
         self.assertEqual(errs, [])
@@ -115,6 +131,18 @@ class PackageValidation(Base):
 
     def test_non_nikon_domain(self):
         self.assertTrue(any("not a Nikon-controlled domain" in e for e in self.errors_for(source=source(url="https://en.wikipedia.org/wiki/Nikon_Coolpix_P510"))))
+
+
+    def test_unverified_nikon_image_domain_rejected(self):
+        """Reject unverified Nikon-like provenance domains."""
+        errors = self.errors_for(
+            source=source(
+                url="https://nikon-image.com/products/test"
+            )
+        )
+        self.assertTrue(
+            any("not a Nikon-controlled domain" in error for error in errors)
+        )
 
     def test_lookalike_domains(self):
         for u in ("https://nikon.com.evil.example/a/b", "https://evilnikon.com/a/b", "https://www.nikon.com@evil.example/a/b",
@@ -248,6 +276,152 @@ class ImportBehavior(Base):
         code, rep = self.run_import(package(), dry=True)
         self.assertEqual((code, rep["result"]), (0, "imported"))
         self.assertEqual(before, self.tree())
+
+    def test_cross_check_sources_survive_import(self):
+        supporting = source(
+            url="https://www.nikon.com/synthetic-test/supporting",
+            title="Synthetic supporting source",
+            locator="Table 2"
+        )
+
+        evidence = item(
+            evidence_status="cross_checked",
+            cross_check_sources=[supporting]
+        )
+
+        code, report = self.run_import(package(evidence))
+
+        self.assertEqual(code, 0, report)
+
+        record = self.record()
+        fact = record["facts"][0]
+        attribution = fact["attributions"][0]
+
+        self.assertEqual(
+            attribution["evidence_status"],
+            "cross_checked"
+        )
+
+        self.assertEqual(
+            len(attribution["cross_check_sources"]),
+            1
+        )
+
+        self.assertEqual(len(record["sources"]), 2)
+
+        self.assertEqual(
+            cs.validate_record(
+                record, self.maps, self.schema, self.keys
+            ),
+            []
+        )
+
+        page = (cs.PAGES / "p510.md").read_text(
+            encoding="utf-8"
+        )
+
+        self.assertIn("cross-checked against:", page)
+
+    def test_same_primary_source_preserves_new_cross_check(self):
+        self.run_import(package(item()))
+
+        supporting = source(
+            url="https://www.nikon.com/synthetic-test/additional",
+            title="Additional synthetic source",
+            locator="Table 3"
+        )
+
+        evidence = item(
+            evidence_status="cross_checked",
+            cross_check_sources=[supporting]
+        )
+
+        code, report = self.run_import(
+            package(evidence, pid="synthetic-crosscheck-upgrade")
+        )
+
+        self.assertEqual(code, 0, report)
+
+        record = self.record()
+        fact = record["facts"][0]
+
+        self.assertEqual(len(record["sources"]), 2)
+
+        statuses = {
+            attribution["evidence_status"]
+            for attribution in fact["attributions"]
+        }
+
+        self.assertIn("source_reported", statuses)
+        self.assertIn("cross_checked", statuses)
+
+        self.assertTrue(
+            any(
+                attribution.get("cross_check_sources")
+                for attribution in fact["attributions"]
+            )
+        )
+
+    def test_repeated_cross_check_import_is_idempotent(self):
+        self.run_import(package(item()))
+
+        supporting = source(
+            url="https://www.nikon.com/synthetic-test/repeated",
+            title="Repeated synthetic supporting source",
+            locator="Table 4"
+        )
+
+        evidence = item(
+            evidence_status="cross_checked",
+            cross_check_sources=[supporting]
+        )
+
+        pkg = package(
+            evidence,
+            pid="synthetic-crosscheck-repeat"
+        )
+
+        code, report = self.run_import(pkg)
+        self.assertEqual(code, 0, report)
+
+        first = self.tree()
+
+        code, report = self.run_import(pkg)
+
+        self.assertEqual(code, 0, report)
+        self.assertEqual(report["result"], "no_change")
+        self.assertEqual(first, self.tree())
+
+        record = self.record()
+        self.assertEqual(len(record["sources"]), 2)
+        self.assertEqual(
+            len(record["facts"][0]["attributions"]),
+            2
+        )
+
+    def test_measurement_conditions_preserved(self):
+        code, report = self.run_import(package(item(measurement_conditions="Synthetic condition A")))
+        self.assertEqual(code, 0, report)
+        rec = self.record()
+        self.assertEqual(rec["facts"][0]["measurement_conditions"], "Synthetic condition A")
+        self.assertEqual(cs.validate_record(rec, self.maps, self.schema, self.keys), [])
+        self.assertIn("Synthetic condition A", (cs.PAGES / "p510.md").read_text(encoding="utf-8"))
+
+    def test_distinct_measurement_conditions(self):
+        a = item(value="1.23", measurement_conditions="Synthetic condition A")
+        b = item(value="2.34", measurement_conditions="Synthetic condition B")
+        code, report = self.run_import(package(a, b))
+        self.assertEqual(code, 0, report)
+        self.assertEqual(len(self.record()["facts"]), 2)
+
+    def test_matching_measurement_conditions_conflict(self):
+        a = item(value="1.23", measurement_conditions="Synthetic condition A")
+        b = item(value="9.99", measurement_conditions="Synthetic condition A")
+        self.assertEqual(self.run_import(package(a))[0], 0)
+        code, report = self.run_import(package(b, pid="synthetic-condition-conflict"))
+        self.assertEqual(code, 3, report)
+        self.assertEqual(report["models"][0]["conflicts"][0]["measurement_conditions"], "Synthetic condition A")
+        self.assertEqual(self.record()["facts"][0]["value"], "1.23")
 
     def test_duplicate_is_idempotent(self):
         self.run_import(package())
@@ -497,6 +671,55 @@ class ProtectedPaths(unittest.TestCase):
         cs.configure(other)
         errs = cs.protection_problems("base")
         self.assertTrue(errs and "failing closed" in errs[0])
+
+class PixelCountValidation(unittest.TestCase):
+    """Validate total sensor pixel counts using synthetic test data."""
+
+    def setUp(self):
+        self.spec = {
+            "type": "pixel_count",
+            "units": ["MP", "pixels"],
+        }
+
+    def test_decimal_megapixels(self):
+        result = cs.normalize_value(self.spec, "16.2", "MP", None)
+        self.assertEqual(result, ("16.2", "MP"))
+
+    def test_exact_integer_pixels(self):
+        result = cs.normalize_value(
+            self.spec, 16000000, "pixels", None
+        )
+        self.assertEqual(result, ("16000000", "pixels"))
+
+    def test_integer_pixel_string(self):
+        result = cs.normalize_value(
+            self.spec, "16000000", "pixels", None
+        )
+        self.assertEqual(result, ("16000000", "pixels"))
+
+    def test_fractional_pixels_rejected(self):
+        with self.assertRaises(ValueError):
+            cs.normalize_value(
+                self.spec, "16000000.5", "pixels", None
+            )
+
+    def test_zero_pixels_rejected(self):
+        with self.assertRaises(ValueError):
+            cs.normalize_value(self.spec, 0, "pixels", None)
+
+    def test_negative_pixels_rejected(self):
+        with self.assertRaises(ValueError):
+            cs.normalize_value(self.spec, -100, "pixels", None)
+
+    def test_boolean_pixels_rejected(self):
+        with self.assertRaises(ValueError):
+            cs.normalize_value(self.spec, True, "pixels", None)
+
+    def test_invalid_unit_rejected(self):
+        with self.assertRaises(ValueError):
+            cs.normalize_value(
+                self.spec, 16.2, "megapixels", None
+            )
 
 
 if __name__ == "__main__":
